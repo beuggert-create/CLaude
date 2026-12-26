@@ -1,0 +1,19 @@
+[Unit]
+Description=beuggert.com
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/beuggert.com
+ExecStart=/usr/bin/node server.mjs
+Environment=PORT=3080 DATA_DIR=/var/lib/beuggert SECURE=1 TRUST_PROXY=1
+User=beuggert
+ProtectSystem=strict
+PrivateTmp=yes
+NoNewPrivileges=yes
+StateDirectory=beuggert
+StateDirectoryMode=0700
+ProtectHome=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

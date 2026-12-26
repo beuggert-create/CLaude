@@ -1,0 +1,39 @@
+# beuggert.com
+
+Startseite mit zwei getrennten Anmeldungen: **Privat** und **Projekte**. Node.js ab Version 20, ohne weitere Pakete.
+
+## Lokal starten
+
+```sh
+mkdir data && cp data.example/content.json data/
+npm run user add privat beat      # fragt nach dem Passwort
+npm run user add projekte beat
+npm start                         # http://localhost:3080
+```
+
+`data/` enthält Zugänge und Links. Der Ordner gehört nicht ins Repository.
+
+- `content.json`: die Einträge der beiden Bereiche. Änderungen gelten sofort.
+- `users.json`: Zugänge, Passwörter nur als scrypt-Hash. Verwalten mit `npm run user add|remove|list`. Ein neues Passwort beendet bestehende Sitzungen.
+
+Sitzungen dauern 12 Stunden und enden bei einem Neustart. Nach 8 Fehlversuchen ist die Anmeldung für 15 Minuten gesperrt.
+
+## Auf dem VPS
+
+```sh
+useradd --system --home /var/lib/beuggert --shell /usr/sbin/nologin beuggert
+git clone https://github.com/beuggert-create/CLaude /opt/beuggert.com
+cp /opt/beuggert.com/deploy/beuggert.service /etc/systemd/system/
+install -d -o beuggert -g beuggert -m 700 /var/lib/beuggert
+install -o beuggert -g beuggert -m 600 /opt/beuggert.com/data.example/content.json /var/lib/beuggert/
+cd /opt/beuggert.com
+sudo -u beuggert DATA_DIR=/var/lib/beuggert node bin/user.mjs add privat beat
+sudo -u beuggert DATA_DIR=/var/lib/beuggert node bin/user.mjs add projekte beat
+systemctl enable --now beuggert
+```
+
+Danach `deploy/nginx-location.conf` in den HTTPS-Block von beuggert.com übernehmen, mit `nginx -t` prüfen und nginx neu laden.
+
+## Tests
+
+`npm test`

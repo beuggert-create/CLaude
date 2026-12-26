@@ -1,0 +1,11 @@
+{
+  "name": "beuggert.com",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "user": "node bin/user.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "privat": [
+    { "title": "Beispiel-App", "text": "Eine Zeile, was dahinter steckt.", "url": "https://example.com" }
+  ],
+  "projekte": [
+    { "title": "Beispiel-Projekt", "text": "Eine Zeile zum Projekt.", "url": "https://example.com" },
+    { "title": "Projekt ohne Link", "text": "Ohne «url» erscheint nur der Text." }
+  ]
+}

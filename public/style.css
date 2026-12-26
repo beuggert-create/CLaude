@@ -1,0 +1,137 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --blue: #12355b;
+  --blue-deep: #0c2745;
+  --yellow: #ffd45c;
+  --ink: #14202d;
+  --wall: #b9bbbb;
+  --gutter: clamp(20px, 5vw, 80px);
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.5 "Instrument Sans", system-ui, sans-serif;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.mark { font-size: 1.375rem; font-weight: 700; letter-spacing: -.03em; text-decoration: none; color: var(--blue); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 1.5em;
+  border: 0; border-radius: 3px;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: background-color .15s;
+}
+.blue { background: var(--blue); color: #fff; }
+.blue:hover { background: var(--blue-deep); }
+.yellow { background: var(--yellow); color: var(--ink); }
+.yellow:hover { background: #ffc832; }
+
+/* Startseite: die Szene behält ihr Seitenverhältnis, damit die Links auf den Türen liegen. */
+.hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--wall); }
+.scene {
+  --w: max(100vw, 100svh * 16 / 9, 1067px);
+  /* Auf sehr breiten Fenstern fällt vor allem Boden weg, nicht die Schrift über den Türen. */
+  position: absolute; right: 0; top: calc((max(100svh, 600px) - var(--w) * 1536 / 2720) * .22);
+  width: var(--w); aspect-ratio: 2720 / 1536;
+}
+.scene img { width: 100%; max-width: none; height: 100%; }
+.door {
+  position: absolute; top: 8.5%; height: 74%; width: 11.6%;
+  color: var(--blue); font-size: clamp(1.125rem, 1.7vw, 1.75rem); font-weight: 600; line-height: 1;
+  letter-spacing: -.02em; text-decoration: none;
+}
+.door-privat { left: 56.6%; }
+.door-projekte { left: 75.2%; }
+.door:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.hero .mark { position: absolute; left: var(--gutter); top: 32px; }
+.intro { position: absolute; left: var(--gutter); top: 50%; translate: 0 -58%; width: min(46vw, 640px); color: var(--blue); }
+.intro h1 { font-size: clamp(2.75rem, 5.6vw, 5.75rem); }
+.intro p { margin-top: .9em; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.35; color: var(--ink); }
+.intro nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.25rem; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1) {
+  .hero { height: auto; min-height: 100svh; padding: 24px var(--gutter) 0; }
+  .hero .mark, .intro { position: static; translate: none; width: auto; }
+  .intro { padding-top: 40px; position: relative; left: 0; z-index: 1; }
+  .intro nav { flex-wrap: nowrap; margin-top: 1.5rem; }
+  .intro .button { flex: 1; padding: 0 .5em; font-size: 1rem; white-space: nowrap; }
+  /* Beide Türen (56 bis 87 % der Bildbreite) mittig im Ausschnitt. */
+  .scene {
+    --w: 250vw;
+    position: relative; right: auto; top: auto; width: var(--w);
+    margin-left: calc(50vw - .716 * var(--w) - var(--gutter)); margin-top: auto;
+  }
+  .scene img { mask-image: linear-gradient(transparent, #000 9%); }
+  .hero { display: flex; flex-direction: column; }
+  .scene { order: 1; }
+  .door { font-size: 1.25rem; top: 9.5%; height: 73%; }
+}
+
+/* Anmeldung */
+.login { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; }
+.view { position: relative; overflow: hidden; background: var(--wall); }
+/* --x ist die Mitte der Tür im Bild; das Bild reicht dabei immer bis an den rechten Rand. */
+.view img {
+  --w: max(209svh, 100%);
+  position: absolute; bottom: 0; width: var(--w); max-width: none;
+  left: max(50% - var(--x) * var(--w), 100% - var(--w));
+}
+.privat .view img { --x: .623; }
+.projekte .view img { --x: .809; }
+.login main { display: flex; flex-direction: column; padding: 32px var(--gutter); }
+.login main form { display: grid; width: min(100%, 400px); margin: auto 0; padding: 40px 0; }
+.login h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); color: var(--blue); margin-bottom: 32px; }
+label { font-weight: 600; margin-bottom: 6px; }
+input {
+  height: 52px; padding: 0 14px; margin-bottom: 20px;
+  border: 1px solid #7d8791; border-radius: 3px; background: #fff; color: var(--ink); font: inherit;
+}
+input:focus-visible { outline-offset: 0; border-color: var(--blue); }
+.login .button { margin-top: 8px; }
+.error { margin-bottom: 20px; padding: 12px 14px; border-radius: 3px; background: #fbe4e1; color: #7c1710; }
+.other a { display: inline-block; padding: 10px 0; text-underline-offset: .25em; }
+
+@media (max-width: 760px) {
+  .login { grid-template-columns: minmax(0, 1fr); grid-template-rows: 30svh 1fr; }
+  .view img { --w: max(103svh, 130%); bottom: auto; top: -5svh; }
+  .login main { padding-top: 20px; }
+  .login main form { margin: 0; padding: 28px 0; width: 100%; }
+  .login h1 { margin-bottom: 20px; }
+}
+
+/* Bereiche nach der Anmeldung */
+.area header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px var(--gutter); }
+.area header form { display: flex; align-items: center; gap: 16px; }
+.area header span { overflow: hidden; text-overflow: ellipsis; }
+.area header button { min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 3px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.area h1 { padding: clamp(56px, 9vw, 128px) var(--gutter) 40px; font-size: clamp(2.75rem, 7vw, 6rem); }
+.area.privat { background: var(--blue); color: #fff; }
+.area.privat .mark { color: #fff; }
+.area.projekte { background: var(--yellow); }
+.area.privat :focus-visible { outline-color: var(--yellow); }
+.area ul { list-style: none; padding: 0 var(--gutter) 80px; }
+.area li { border-top: 1px solid; }
+.area li:last-child { border-bottom: 1px solid; }
+.area li > * { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 32px; align-items: baseline; padding: 26px 0; text-decoration: none; }
+.area li h2 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
+.area li a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.empty { padding: 0 var(--gutter) 80px; font-size: 1.25rem; }
+@media (max-width: 600px) { .area li > * { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
