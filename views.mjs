@@ -70,7 +70,33 @@ export function loginPage(area, { name = '', error = '' } = {}) {
 
 const isWebAddress = url => /^https?:\/\//i.test(url ?? '');
 
+// Jedes Projekt ist eine gelbe Tür in derselben Wand wie auf der Startseite.
+function projectsPage(entries) {
+  const doors = entries.map(e => {
+    const sign = `<span class="sign"><h2>${esc(e.title)}</h2>${e.text ? `<p>${esc(e.text)}</p>` : ''}</span>`;
+    return isWebAddress(e.url)
+      ? `<li><a href="${esc(e.url)}" rel="noreferrer">${sign}</a></li>`
+      : `<li>${sign}</li>`;
+  }).join('\n');
+  return layout({
+    title: TITLES.projekte,
+    className: 'home',
+    body: `<main>
+<section class="hero corridor">
+  <img class="wall" src="/img/wand.jpg" width="2720" height="1536" alt="">
+  <h1><img src="/img/projekte-relief.webp" width="1296" height="366" alt="Projekte"></h1>
+  <form method="post" action="/logout/projekte">
+    <a class="relief" href="/">beuggert.</a>
+    <button class="button blue">Abmelden</button>
+  </form>
+  ${doors ? `<ul>${doors}</ul>` : '<p class="relief none">Hier ist noch nichts freigegeben.</p>'}
+</section>
+</main>`,
+  });
+}
+
 export function areaPage(area, name, entries) {
+  if (area === 'projekte') return projectsPage(entries);
   const rows = entries.map(e => {
     const inner = `<h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>`;
     return isWebAddress(e.url)

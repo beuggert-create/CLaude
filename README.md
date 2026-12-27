@@ -13,7 +13,7 @@ npm start                         # http://localhost:3080
 
 `data/` enthält Zugänge und Links. Der Ordner gehört nicht ins Repository.
 
-- `content.json`: die Einträge der beiden Bereiche. Änderungen gelten sofort.
+- `content.json`: die Einträge der beiden Bereiche. Unter «projekte» wird jeder Eintrag eine Tür; `text` und `url` sind freiwillig. Änderungen gelten sofort.
 - `users.json`: Zugänge, Passwörter nur als scrypt-Hash. Verwalten mit `npm run user add|remove|list`. Ein neues Passwort beendet bestehende Sitzungen.
 
 Sitzungen dauern 12 Stunden und enden bei einem Neustart. Nach 8 Fehlversuchen ist die Anmeldung für 15 Minuten gesperrt.

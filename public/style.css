@@ -75,18 +75,19 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   width: min(100vw - .448 * var(--w) - var(--gutter) - 40px, 640px);
 }
 /* Gleiches Licht wie beim Schriftzug: von oben links, Schatten nach unten rechts. */
-.intro p {
-  font-size: clamp(1.625rem, 2.2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: .012em; text-wrap: balance;
+.intro p { font-size: clamp(1.625rem, 2.2vw, 2.25rem); line-height: 1.25; text-wrap: balance; }
+.intro p, .relief {
+  font-weight: 700; letter-spacing: .012em;
   color: #c9cac8;
   text-shadow: -.02em -.03em 0 #eceae5, .02em .03em 0 #6c7073, .035em .055em .02em rgb(22 27 33 / .7), .07em .11em .1em rgb(22 27 33 / .5);
 }
-.intro .button {
+.hero .button {
   min-width: 13rem; text-shadow: 0 1px 0 rgb(255 255 255 / .65);
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / .35), inset -1px -1px 0 rgb(0 0 0 / .3), 2px 3px 3px rgb(22 27 33 / .5), 5px 8px 12px rgb(22 27 33 / .28);
 }
 /* Farbton aus dem Foto der blauen Tür. */
-.intro .blue { background: #023254; text-shadow: 0 -1px 0 rgb(0 0 0 / .6); }
-.intro .blue:hover { background: var(--blue); }
+.hero .blue { background: #023254; text-shadow: 0 -1px 0 rgb(0 0 0 / .6); }
+.hero .blue:hover { background: var(--blue); }
 .intro nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; }
 
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
@@ -109,6 +110,46 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   /* Oben im Bild ist nur leere Wand, sie darf hinter dem Text beginnen. */
   .intro { margin-bottom: -22vw; }
   .scene { order: 1; }
+}
+
+/* Projekte: leere Wand, davor eine Reihe Türen. Masse wie im Bild der Startseite. */
+.wall { position: absolute; right: 0; top: var(--top); width: var(--w); max-width: none; height: var(--h); }
+.corridor h1 { width: calc(var(--mark) * 1296 / 1496); }
+.corridor form { position: absolute; right: var(--gutter); top: 24px; display: flex; align-items: center; gap: 24px; }
+.corridor a.relief { padding: 8px 0; font-size: 1.625rem; line-height: 1.2; text-decoration: none; }
+.corridor .button { min-width: 9rem; }
+.corridor ul {
+  position: absolute; right: 0; top: calc(var(--top) + .2839 * var(--h)); max-width: 100vw;
+  display: flex; gap: calc(.0645 * var(--w)); padding: 0 calc(.1 * var(--w)) 0 var(--gutter);
+  overflow-x: auto; scrollbar-width: thin; list-style: none;
+}
+.corridor li {
+  flex: none; position: relative; width: calc(.1423 * var(--w)); aspect-ratio: 387 / 829;
+  background: url("/img/tuer-gelb.jpg") 0 0 / 100% 100%; container-type: inline-size;
+}
+.corridor li a { position: absolute; inset: 0; color: inherit; text-decoration: none; transition: background-color .15s; }
+.corridor li a:hover { background: rgb(255 255 255 / .12); }
+.corridor li a:focus-visible { outline-offset: -6px; }
+.sign {
+  position: absolute; left: 8%; width: 82%; top: 17%; min-height: 27cqw; padding: 3cqw 4cqw;
+  display: grid; align-content: center; text-align: center; color: #26292b;
+  background: url("/img/schild.webp") 0 0 / 100% 100%; border-radius: 1.6cqw;
+  box-shadow: 1px 2px 3px rgb(30 20 0 / .55), .02em .3em .7em rgb(30 20 0 / .4);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / .55), 0 1px 0 rgb(255 255 255 / .9);
+}
+.sign h2 { font-size: 10cqw; line-height: 1.1; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sign p { font-size: max(5.5cqw, .75rem); font-weight: 600; line-height: 1.2; }
+.none { position: absolute; left: var(--gutter); top: 50%; font-size: 1.625rem; }
+
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .corridor { --w: 281vw; background-image: url("/img/wand.jpg"); padding-bottom: 0; }
+  .corridor form { position: relative; right: auto; top: auto; z-index: 1; justify-content: space-between; padding-top: 16px; }
+  .wall { top: auto; right: auto; left: 0; bottom: 0; mask-image: linear-gradient(transparent, #000 18%); }
+  .corridor ul {
+    position: relative; right: auto; top: auto; max-width: none;
+    margin: auto calc(-1 * var(--gutter)) 0; padding: 32px var(--gutter) calc(.1764 * var(--h)); gap: calc(100vw - 2 * var(--gutter) - .2846 * var(--w));
+  }
+  .none { position: relative; left: 0; top: 0; padding: 48px 0 60vw; }
 }
 
 /* Anmeldung */
@@ -151,7 +192,6 @@ input:focus-visible { outline-offset: 0; border-color: var(--blue); }
 .area h1 { padding: clamp(56px, 9vw, 128px) var(--gutter) 40px; font-size: clamp(2.75rem, 7vw, 6rem); }
 .area.privat { background: var(--blue); color: #fff; }
 .area.privat .mark { color: #fff; }
-.area.projekte { background: var(--yellow); }
 .area.privat :focus-visible { outline-color: var(--yellow); }
 .area ul { list-style: none; padding: 0 var(--gutter) 80px; }
 .area li { border-top: 1px solid; }
