@@ -56,13 +56,12 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
 }
 .scene img { width: 100%; max-width: none; height: 100%; }
 .door {
-  position: absolute; top: 23%; height: 59.5%; width: 14%;
-  color: var(--blue); font-size: clamp(1.125rem, 1.7vw, 1.75rem); font-weight: 600; line-height: 1;
-  letter-spacing: -.02em; text-decoration: none;
+  position: absolute; top: 29.3%; height: 52.4%; width: 14%;
+  transition: background-color .15s;
 }
 .door-privat { left: 55.3%; }
 .door-projekte { left: 75.9%; }
-.door:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.door:hover { background: rgb(255 255 255 / .09); }
 /* Der Schriftzug ist nur Licht und Schatten auf durchsichtigem Grund. Er sitzt auf der
    Fuge im Beton, die bei 15.2 % der Bildhöhe liegt. */
 .hero h1 {
@@ -75,7 +74,17 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   /* Endet immer vor der blauen Tür, die bei 55.2 % der Bildbreite beginnt. */
   width: min(100vw - .448 * var(--w) - var(--gutter) - 40px, 640px);
 }
-.intro p { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+/* Gleiches Licht wie beim Schriftzug: von oben links, Schatten nach unten rechts. */
+.intro p {
+  font-size: clamp(1.625rem, 2.2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: .012em; text-wrap: balance;
+  color: #c9cac8;
+  text-shadow: -.02em -.03em 0 #eceae5, .02em .03em 0 #6c7073, .035em .055em .02em rgb(22 27 33 / .7), .07em .11em .1em rgb(22 27 33 / .5);
+}
+.intro .button {
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / .35), inset -1px -1px 0 rgb(0 0 0 / .3), 2px 3px 3px rgb(22 27 33 / .5), 5px 8px 12px rgb(22 27 33 / .28);
+}
+.intro .blue { text-shadow: 1px 2px 2px rgb(0 0 0 / .7); }
+.intro .yellow { text-shadow: 0 1px 0 rgb(255 255 255 / .65); }
 .intro nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; }
 
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
@@ -98,7 +107,6 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   /* Oben im Bild ist nur leere Wand, sie darf hinter dem Text beginnen. */
   .intro { margin-bottom: -22vw; }
   .scene { order: 1; }
-  .door { font-size: 1.25rem; }
 }
 
 /* Anmeldung */

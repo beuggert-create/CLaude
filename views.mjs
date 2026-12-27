@@ -30,8 +30,8 @@ export function homePage() {
 <section class="hero">
   <div class="scene">
     <img src="/img/tueren.jpg" width="2720" height="1536" alt="" fetchpriority="high">
-    <a class="door door-privat" href="/login/privat" tabindex="-1" aria-hidden="true">Privat</a>
-    <a class="door door-projekte" href="/login/projekte" tabindex="-1" aria-hidden="true">Projekte</a>
+    <a class="door door-privat" href="/login/privat" tabindex="-1" aria-hidden="true"></a>
+    <a class="door door-projekte" href="/login/projekte" tabindex="-1" aria-hidden="true"></a>
   </div>
   <h1><img src="/img/beuggert-relief.webp" width="1496" height="366" alt="beuggert."></h1>
   <div class="intro">
