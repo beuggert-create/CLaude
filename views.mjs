@@ -70,28 +70,59 @@ export function loginPage(area, { name = '', error = '' } = {}) {
 
 const isWebAddress = url => /^https?:\/\//i.test(url ?? '');
 
-// Jedes Projekt ist eine gelbe Tür in derselben Wand wie auf der Startseite.
-function projectsPage(entries) {
-  const doors = entries.map(e => {
-    const sign = `<span class="sign"><h2>${esc(e.title)}</h2>${e.text ? `<p>${esc(e.text)}</p>` : ''}</span>`;
-    return isWebAddress(e.url)
-      ? `<li><a href="${esc(e.url)}" rel="noreferrer">${sign}</a></li>`
-      : `<li>${sign}</li>`;
-  }).join('\n');
+// «Zürich & Söhne» wird zu «zuerich-soehne».
+export const slugOf = title => String(title ?? '').toLowerCase()
+  .replace(/[äöü]/g, c => ({ ä: 'ae', ö: 'oe', ü: 'ue' })[c])
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const signOf = e => `<span class="sign"><h2>${esc(e.title)}</h2>${e.text ? `<p>${esc(e.text)}</p>` : ''}</span>`;
+
+function corridorPage({ title, heading, back, list }) {
   return layout({
-    title: TITLES.projekte,
+    title,
     className: 'home',
     body: `<main>
 <section class="hero corridor">
   <img class="wall" src="/img/wand.jpg" width="2720" height="1536" alt="">
-  <h1><img src="/img/projekte-relief.webp" width="1296" height="366" alt="Projekte"></h1>
+  ${heading}
   <form method="post" action="/logout/projekte">
-    <a class="relief" href="/">beuggert.</a>
+    ${back}
     <button class="button blue">Abmelden</button>
   </form>
-  ${doors ? `<ul>${doors}</ul>` : '<p class="relief none">Hier ist noch nichts freigegeben.</p>'}
+  ${list || '<p class="relief none">Hier ist noch nichts freigegeben.</p>'}
 </section>
 </main>`,
+  });
+}
+
+// Jedes Projekt ist eine gelbe Tür in derselben Wand wie auf der Startseite.
+function projectsPage(entries) {
+  const doors = entries.map(e => {
+    const href = e.items ? `/projekte/${slugOf(e.title)}` : isWebAddress(e.url) && e.url;
+    return href ? `<li><a href="${esc(href)}" rel="noreferrer">${signOf(e)}</a></li>` : `<li>${signOf(e)}</li>`;
+  }).join('\n');
+  return corridorPage({
+    title: TITLES.projekte,
+    heading: '<h1><img src="/img/projekte-relief.webp" width="1296" height="366" alt="Projekte"></h1>',
+    back: '<a class="relief" href="/">beuggert.</a>',
+    list: doors && `<ul class="doors">${doors}</ul>`,
+  });
+}
+
+// Hinter einer Tür hängt jeder Eintrag als gerahmtes Bild an der Wand.
+export function projectPage(project) {
+  const pictures = project.items.map(e => {
+    const frame = `<span class="frame">${e.image ? `<img src="/projekte/bilder/${encodeURIComponent(e.image)}" alt="">` : ''}</span>${signOf(e)}`;
+    return isWebAddress(e.url)
+      ? `<li><a href="${esc(e.url)}" target="_blank" rel="noreferrer">${frame}</a></li>`
+      : `<li>${frame}</li>`;
+  }).join('\n');
+  return corridorPage({
+    title: project.title,
+    heading: `<h1 class="relief">${esc(project.title)}</h1>`,
+    back: '<a class="relief" href="/projekte">Projekte</a>',
+    list: pictures && `<ul class="pictures">${pictures}</ul>`,
   });
 }
 

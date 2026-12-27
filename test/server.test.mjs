@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
@@ -31,8 +31,11 @@ before(async () => {
   await saveUsers(dataDir, await Promise.all(users.map(async ([area, name]) => ({ area, name, ...(await hashPassword(PASSWORD)) }))));
   await writeFile(join(dataDir, 'content.json'), JSON.stringify({
     privat: [{ title: 'Geheim', url: 'https://example.com' }],
-    projekte: [{ title: 'Offen' }, { title: '<b>Fett</b>', url: 'javascript:alert(1)' }],
+    projekte: [{ title: 'Offen' }, { title: '<b>Fett</b>', url: 'javascript:alert(1)' },
+      { title: 'Zürich & Söhne', items: [{ title: 'Bild', image: 'a.jpg', url: 'https://example.com/app' }] }],
   }));
+  await mkdir(join(dataDir, 'bilder'));
+  await writeFile(join(dataDir, 'bilder', 'a.jpg'), 'bild');
 });
 after(() => servers.forEach(s => s.close()));
 
@@ -97,4 +100,20 @@ test('files outside public are not served', async () => {
     assert.ok([400, 404].includes((await get(path)).status), path);
   }
   assert.equal((await get('/style.css')).status, 200);
+});
+
+test('a project page and its pictures open only after login', async () => {
+  const { get, login } = await start();
+  const page = '/projekte/zuerich-soehne';
+  for (const path of [page, '/projekte/bilder/a.jpg']) {
+    assert.equal((await get(path)).headers.get('location'), '/login/projekte');
+    assert.equal((await get(path, (await login('privat', 'beat')).cookie)).status, 303);
+  }
+  const { cookie } = await login('projekte', 'beat');
+  assert.match(await (await get('/projekte', cookie)).text(), /href="\/projekte\/zuerich-soehne"/);
+  assert.match(await (await get(page, cookie)).text(), /src="\/projekte\/bilder\/a\.jpg"/);
+  assert.equal(await (await get('/projekte/bilder/a.jpg', cookie)).text(), 'bild');
+  for (const path of ['/projekte/offen', '/projekte/bilder/..%2Fusers.json', '/projekte/bilder/..%2F..%2Fa.jpg']) {
+    assert.equal((await get(path, cookie)).status, 404);
+  }
 });

@@ -1,10 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join, normalize as normalizePath } from 'node:path';
+import { extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AREAS, findUser, readUsers } from './users.mjs';
-import { areaPage, homePage, loginPage, notFoundPage } from './views.mjs';
+import { areaPage, homePage, loginPage, notFoundPage, projectPage, slugOf } from './views.mjs';
 
 const PUBLIC = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const TYPES = {
@@ -33,7 +33,7 @@ const visitor = ip => (ip.includes(':') && !ip.startsWith('::ffff:') ? ip.split(
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 /**
- * dataDir holds users.json and content.json and is never served.
+ * dataDir holds users.json, content.json and bilder/. Only bilder/ is served, and only after login.
  * secure: the site is reached over HTTPS, so cookies are HTTPS-only.
  * trustProxy: requests come from the local nginx, which sets X-Real-IP.
  */
@@ -122,10 +122,10 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
     redirect(res, `/${area}`);
   }
 
-  async function serveFile(res, path, headOnly) {
-    const file = normalizePath(join(PUBLIC, path));
+  async function serveFile(res, path, headOnly, { root = PUBLIC, cache = 'public, max-age=3600' } = {}) {
+    const file = normalizePath(join(root, path));
     const type = TYPES[extname(file)];
-    if (!type || !file.startsWith(PUBLIC)) return html(res, 404, notFoundPage());
+    if (!type || !file.startsWith(root + sep)) return html(res, 404, notFoundPage());
     let data;
     try {
       data = await readFile(file);
@@ -133,7 +133,7 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
       return html(res, 404, notFoundPage());
     }
     res.writeHead(200, {
-      ...HEADERS, 'Content-Type': type, 'Content-Length': data.length, 'Cache-Control': 'public, max-age=3600',
+      ...HEADERS, 'Content-Type': type, 'Content-Length': data.length, 'Cache-Control': cache,
     });
     res.end(headOnly ? undefined : data);
   }
@@ -163,6 +163,16 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
       if (!session) return redirect(res, `/login/${area}`);
       const entries = (await content())[area] ?? [];
       return html(res, 200, areaPage(area, session.name, entries));
+    }
+    if (path.startsWith('/projekte/')) {
+      if (!await sessionOf(req, 'projekte')) return redirect(res, '/login/projekte');
+      const rest = path.slice('/projekte/'.length);
+      if (rest.startsWith('bilder/')) {
+        return serveFile(res, rest.slice('bilder/'.length), req.method === 'HEAD',
+          { root: resolve(dataDir, 'bilder'), cache: 'private, no-cache' });
+      }
+      const project = ((await content()).projekte ?? []).find(e => e.items && slugOf(e.title) === rest);
+      return project ? html(res, 200, projectPage(project)) : html(res, 404, notFoundPage());
     }
     return serveFile(res, path, req.method === 'HEAD');
   }
