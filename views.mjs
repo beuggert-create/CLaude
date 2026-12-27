@@ -33,7 +33,7 @@ export function homePage() {
     <a class="door door-privat" href="/login/privat" tabindex="-1" aria-hidden="true">Privat</a>
     <a class="door door-projekte" href="/login/projekte" tabindex="-1" aria-hidden="true">Projekte</a>
   </div>
-  <h1 class="mark">beuggert.</h1>
+  <h1><img src="/img/beuggert-relief.webp" width="1496" height="366" alt="beuggert."></h1>
   <div class="intro">
     <p>Zugang zu meinen Dateien, Apps und Projekten.</p>
     <nav aria-label="Anmelden">

@@ -45,43 +45,55 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
 /* Startseite: die Szene behält ihr Seitenverhältnis, damit die Links auf den Türen liegen. */
 .hero {
   --w: max(100vw, 100svh * 16 / 9, 1067px);
+  --h: calc(var(--w) * 1536 / 2720);
+  /* Auf breiten Fenstern fällt vor allem Boden weg, damit der Schriftzug oben Platz hat. */
+  --top: calc((max(100svh, 600px) - var(--h)) * .15);
   position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--wall);
 }
 .scene {
-  /* Auf breiten Fenstern fällt oben und unten gleich viel weg. */
-  position: absolute; right: 0; top: calc((max(100svh, 600px) - var(--w) * 1536 / 2720) * .5);
+  position: absolute; right: 0; top: var(--top);
   width: var(--w); aspect-ratio: 2720 / 1536;
 }
 .scene img { width: 100%; max-width: none; height: 100%; }
 .door {
-  position: absolute; top: 23%; height: 59.5%; width: 11.6%;
+  position: absolute; top: 23%; height: 59.5%; width: 14%;
   color: var(--blue); font-size: clamp(1.125rem, 1.7vw, 1.75rem); font-weight: 600; line-height: 1;
   letter-spacing: -.02em; text-decoration: none;
 }
-.door-privat { left: 57%; }
+.door-privat { left: 55.3%; }
 .door-projekte { left: 75.9%; }
 .door:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
-.hero .mark { position: absolute; left: var(--gutter); top: 32px; font-size: clamp(2rem, 3vw, 3rem); }
+/* Der Schriftzug ist nur Licht und Schatten auf durchsichtigem Grund. Er sitzt auf der
+   Fuge im Beton, die bei 15.2 % der Bildhöhe liegt. */
+.hero h1 {
+  --mark: min(34vw, 530px, (var(--top) + .152 * var(--h) - 14px) * 4.25);
+  position: absolute; left: calc(var(--gutter) - .018 * var(--mark)); width: var(--mark);
+  top: calc(var(--top) + .152 * var(--h) - .235 * var(--mark));
+}
 .intro {
   position: absolute; left: var(--gutter); top: 50%;
-  /* Endet immer vor der blauen Tür, die bei 56.6 % der Bildbreite beginnt. */
-  width: min(100vw - .434 * var(--w) - var(--gutter) - 40px, 640px);
+  /* Endet immer vor der blauen Tür, die bei 55.2 % der Bildbreite beginnt. */
+  width: min(100vw - .448 * var(--w) - var(--gutter) - 40px, 640px);
 }
 .intro p { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .intro nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; }
 
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
-  .hero { --w: 250vw; height: auto; min-height: 100svh; padding: 24px var(--gutter) 0; }
-  .hero .mark, .intro { position: relative; z-index: 1; left: 0; top: 0; width: auto; }
-  .intro { padding-top: 24px; }
+  .hero {
+    --w: 235vw; height: auto; min-height: 100svh; padding: 20px var(--gutter) 0;
+    background: url("/img/tueren.jpg") 0 0 / var(--w) auto;
+  }
+  .hero h1 { --mark: min(78vw, 480px); left: calc(-.018 * var(--mark)); top: 0; }
+  .hero h1, .intro { position: relative; z-index: 1; }
+  .intro { left: 0; top: 0; width: auto; padding-top: 16px; }
   .intro nav { flex-wrap: nowrap; margin-top: 1.5rem; }
   .intro .button { flex: 1; padding: 0 .5em; font-size: 1rem; white-space: nowrap; }
-  /* Beide Türen (56 bis 87 % der Bildbreite) mittig im Ausschnitt. */
+  /* Beide Türen (55 bis 90 % der Bildbreite) mittig im Ausschnitt. */
   .scene {
     position: relative; right: auto; top: auto; width: var(--w);
-    margin-left: calc(50vw - .716 * var(--w) - var(--gutter)); margin-top: auto;
+    margin-left: calc(50vw - .724 * var(--w) - var(--gutter)); margin-top: auto;
   }
-  .scene img { mask-image: linear-gradient(transparent, #000 9%); }
+  .scene img { mask-image: linear-gradient(transparent, #000 18%); }
   .hero { display: flex; flex-direction: column; }
   /* Oben im Bild ist nur leere Wand, sie darf hinter dem Text beginnen. */
   .intro { margin-bottom: -22vw; }
@@ -99,7 +111,7 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   left: max(50% - var(--x) * var(--w), 100% - var(--w));
 }
 .privat .view img { --x: .623; }
-.projekte .view img { --x: .809; }
+.projekte .view img { --x: .827; }
 .login main { display: flex; flex-direction: column; padding: 32px var(--gutter); }
 .login main form { display: grid; width: min(100%, 400px); margin: auto 0; padding: 40px 0; }
 .login h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); color: var(--blue); margin-bottom: 32px; }
