@@ -84,6 +84,9 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   min-width: 13rem; text-shadow: 0 1px 0 rgb(255 255 255 / .65);
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / .35), inset -1px -1px 0 rgb(0 0 0 / .3), 2px 3px 3px rgb(22 27 33 / .5), 5px 8px 12px rgb(22 27 33 / .28);
 }
+/* Farbton aus dem Foto der blauen Tür. */
+.intro .blue { background: #023254; text-shadow: 0 -1px 0 rgb(0 0 0 / .6); }
+.intro .blue:hover { background: var(--blue); }
 .intro nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; }
 
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
