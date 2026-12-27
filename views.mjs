@@ -24,7 +24,7 @@ ${body}
 
 export function homePage() {
   return layout({
-    title: 'Beat Beuggert',
+    title: 'beuggert.',
     className: 'home',
     body: `<main>
 <section class="hero">
@@ -33,9 +33,8 @@ export function homePage() {
     <a class="door door-privat" href="/login/privat" tabindex="-1" aria-hidden="true">Privat</a>
     <a class="door door-projekte" href="/login/projekte" tabindex="-1" aria-hidden="true">Projekte</a>
   </div>
-  <a class="mark" href="/">beuggert.</a>
+  <h1 class="mark">beuggert.</h1>
   <div class="intro">
-    <h1>Beat Beuggert</h1>
     <p>Zugang zu meinen Dateien, Apps und Projekten.</p>
     <nav aria-label="Anmelden">
       <a class="button blue" href="/login/privat">Privat anmelden</a>
