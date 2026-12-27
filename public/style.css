@@ -137,10 +137,10 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
 .doors a:focus-visible { outline-offset: -6px; }
 .sign {
   position: absolute; left: 8%; width: 82%; top: 17%; min-height: 27cqw; padding: 3cqw 4cqw;
-  display: grid; align-content: center; text-align: center; color: #26292b;
-  background: url("/img/schild.webp") 0 0 / 100% 100%; border-radius: 1.6cqw;
-  box-shadow: 1px 2px 3px rgb(30 20 0 / .55), .02em .3em .7em rgb(30 20 0 / .4);
-  text-shadow: 0 -1px 0 rgb(0 0 0 / .55), 0 1px 0 rgb(255 255 255 / .9);
+  display: grid; align-content: center; text-align: center; color: #1c2023;
+  background: #9a9fa3; border-radius: 1.6cqw;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / .3), inset -1px -1px 0 rgb(0 0 0 / .25), 1px 2px 3px rgb(30 20 0 / .55), .02em .3em .7em rgb(30 20 0 / .4);
+  text-shadow: 0 1px 0 rgb(255 255 255 / .25);
 }
 .sign h2 { font-size: 10cqw; line-height: 1.1; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .sign p { font-size: max(5.5cqw, .75rem); font-weight: 600; line-height: 1.2; }
