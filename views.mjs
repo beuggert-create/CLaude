@@ -37,7 +37,7 @@ export function homePage() {
   <div class="intro">
     <p>Zugang zu meinen Dateien, Apps und Projekten.</p>
     <nav aria-label="Anmelden">
-      <a class="button blue" href="/login/privat">Privat anmelden</a>
+      <a class="button yellow" href="/login/privat">Privat anmelden</a>
       <a class="button yellow" href="/login/projekte">Projekte anmelden</a>
     </nav>
   </div>

@@ -81,10 +81,9 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   text-shadow: -.02em -.03em 0 #eceae5, .02em .03em 0 #6c7073, .035em .055em .02em rgb(22 27 33 / .7), .07em .11em .1em rgb(22 27 33 / .5);
 }
 .intro .button {
+  min-width: 13rem; text-shadow: 0 1px 0 rgb(255 255 255 / .65);
   box-shadow: inset 1px 1px 0 rgb(255 255 255 / .35), inset -1px -1px 0 rgb(0 0 0 / .3), 2px 3px 3px rgb(22 27 33 / .5), 5px 8px 12px rgb(22 27 33 / .28);
 }
-.intro .blue { text-shadow: 1px 2px 2px rgb(0 0 0 / .7); }
-.intro .yellow { text-shadow: 0 1px 0 rgb(255 255 255 / .65); }
 .intro nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; }
 
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
@@ -96,7 +95,7 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   .hero h1, .intro { position: relative; z-index: 1; }
   .intro { left: 0; top: 0; width: auto; padding-top: 16px; }
   .intro nav { flex-wrap: nowrap; margin-top: 1.5rem; }
-  .intro .button { flex: 1; padding: 0 .5em; font-size: 1rem; white-space: nowrap; }
+  .intro .button { flex: 1; min-width: 0; padding: 0 .5em; font-size: 1rem; white-space: nowrap; }
   /* Beide Türen (55 bis 90 % der Bildbreite) mittig im Ausschnitt. */
   .scene {
     position: relative; right: auto; top: auto; width: var(--w);
