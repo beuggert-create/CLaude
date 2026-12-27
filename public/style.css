@@ -146,6 +146,9 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
 .sign p { font-size: max(5.5cqw, .75rem); font-weight: 600; line-height: 1.2; }
 .pictures li { flex: none; width: min(.29 * var(--w), 38vw); container-type: inline-size; }
 .corridor .pictures { gap: calc(.045 * var(--w)); padding: 8px 10vw 24px var(--gutter); }
+/* Ab drei Bildern etwas kleiner, damit drei nebeneinander Platz haben. */
+.corridor .pictures:has(li:nth-child(3)) { gap: calc(.03 * var(--w)); padding-right: var(--gutter); }
+.pictures:has(li:nth-child(3)) li { width: min(.25 * var(--w), 26vw); }
 .pictures a { display: block; color: inherit; text-decoration: none; }
 .frame {
   display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1.6cqw solid #202428; background: #dfe1e1;
@@ -169,7 +172,8 @@ h1, h2 { font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap:
   }
   .hero h1.relief { left: 0; top: 0; padding: 20px 0 8px; font-size: min(12vw, 74px); }
   .corridor .pictures { flex-direction: column; gap: 44px; padding: 32px var(--gutter) 72px; }
-  .pictures li { width: 100%; max-width: 640px; margin-inline: auto; }
+  .corridor .pictures:has(li:nth-child(3)) { gap: 44px; }
+  .pictures li, .pictures:has(li:nth-child(3)) li { width: 100%; max-width: 640px; margin-inline: auto; }
   .none { position: relative; left: 0; top: 0; padding: 48px 0 60vw; }
 }
 
