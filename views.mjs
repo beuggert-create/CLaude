@@ -68,11 +68,11 @@ export const slugOf = title => String(title ?? '').toLowerCase()
 
 const pictureUrl = (area, file) => `/${area}/bilder/${encodeURIComponent(file)}`;
 
-function floorPage({ title, area = '', back, logout = '', list }) {
+function wallPage({ title, area = '', back, logout = '', list }) {
   return layout({
     title,
-    script: 'boden',
-    attrs: `class="flur ${area}"`,
+    script: 'wand',
+    attrs: `class="innen" data-bereich="${area}"`,
     body: `<main>
   <div class="leiste">${back}${logout}</div>
   <h1${title.length > 9 ? ' class="lang"' : ''} data-block="titel">${esc(title)}</h1>
@@ -84,7 +84,7 @@ function floorPage({ title, area = '', back, logout = '', list }) {
 const logoutOf = area => `<form method="post" action="/logout/${area}"><button>Abmelden</button></form>`;
 const NOTHING = '<p class="hinweis">Hier ist noch nichts freigegeben.</p>';
 
-// Einträge mit Ziel stehen als farbige Blöcke auf dem Boden, leere liegen flach darin.
+// Einträge mit Ziel sind schwarz lackiert, leere matt in der Farbe der Wand.
 export function areaPage(area, entries) {
   const items = entries.map(e => {
     const href = e.items ? `/${area}/${slugOf(e.title)}` : isWebAddress(e.url) && e.url;
@@ -92,7 +92,7 @@ export function areaPage(area, entries) {
     const word = `<span class="wort" data-block="${href ? 'eintrag' : 'leer'}">${esc(e.title)}</span>${text ? `<small>${esc(text)}</small>` : ''}`;
     return `<li>${href ? `<a data-hebt href="${esc(href)}" rel="noreferrer">${word}</a>` : `<span data-hebt>${word}</span>`}</li>`;
   }).join('\n');
-  return floorPage({
+  return wallPage({
     title: TITLES[area],
     area,
     back: '<a href="/">beuggert.</a>',
@@ -110,7 +110,7 @@ export function projectPage(area, project) {
       ? `<a data-hebt href="${esc(e.url)}" target="_blank" rel="noreferrer">${picture}</a>`
       : `<span data-hebt>${picture}</span>`}</li>`;
   }).join('\n');
-  return floorPage({
+  return wallPage({
     title: String(project.title),
     area,
     back: `<a href="/${area}">${TITLES[area]}</a>`,
@@ -120,8 +120,8 @@ export function projectPage(area, project) {
 }
 
 export function notFoundPage() {
-  return floorPage({
-    title: 'Hier liegt nichts',
+  return wallPage({
+    title: 'Hier ist nichts',
     back: '<a href="/">beuggert.</a>',
     list: '<p class="hinweis">Diese Seite gibt es nicht. <a href="/">Zur Startseite</a></p>',
   });

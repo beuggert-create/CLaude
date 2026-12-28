@@ -1,19 +1,18 @@
 @font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; }
 @view-transition { navigation: auto; }
 
-:root {
-  --rot: #c93720; --blau: #0a3a69; --gelb: #ffc72e; --weiss: #fff4e4; --dunkel: #2b1a00;
-  color-scheme: light;
-}
-/* Jeder Bereich hat seinen eigenen Boden, in der Farbe seines «g». */
-body { --boden: #d23a22; --grund: var(--rot); --eintrag: #ffc72e; --schrift: var(--weiss); }
-.projekte { --boden: #ffc72e; --grund: #f9bd2b; --eintrag: #d23a22; --schrift: var(--dunkel); }
-.privat { --boden: #0a4a86; --grund: #0b4680; --eintrag: #fff4e4; --schrift: var(--weiss); }
+:root { --grund: #d9dcde; --schrift: #14171a; --blau: #0a4a8c; --gelb: #ffc72e; --rot: #b3240f; color-scheme: light; }
 
 * { box-sizing: border-box; margin: 0; min-width: 0; }
 body { position: relative; min-height: max(100svh, 540px); overflow-x: hidden; background: var(--grund); color: var(--schrift); font: 1.0625rem/1.45 "Instrument Sans", system-ui, sans-serif; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
-html:not(.drei) canvas { visibility: hidden; }
+html:not(.drei) canvas { opacity: 0; }
+/* Der Text wartet kurz auf die 3D-Buchstaben. Kommen sie nicht, erscheint er von selbst. */
+@media (scripting: enabled) {
+  canvas, main { transition: opacity .4s; }
+  html:not(.drei) main { animation: warten 0s 2.5s backwards; }
+}
+@keyframes warten { from { opacity: 0; } }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--schrift); outline-offset: 3px; }
 main { position: relative; }
@@ -23,14 +22,12 @@ h1, .wort { font-weight: 700; line-height: 1; letter-spacing: -.012em; font-kern
 
 .knopf, button { display: inline-grid; place-items: center; min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 4px; background: var(--blau); color: #fff; font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: translate .1s; }
 .knopf:active, button:active { translate: 0 2px; }
-.knopf.gelb, [data-offen=projekte] button { background: var(--gelb); color: var(--dunkel); }
+.knopf.gelb, [data-offen=projekte] button { background: var(--gelb); color: #2b1a00; }
 
 /* Startseite und Anmeldung */
 .start { height: max(100svh, 540px); }
 .start main { height: 100%; overflow: clip; pointer-events: none; }
 .start main :is(a, form) { pointer-events: auto; }
-/* Licht fällt in der Mitte auf den Boden, zum Rand wird es dunkler. */
-.start main::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 80% at 45% 45%, transparent 40%, rgb(90 8 0 / .42)); }
 .eingang { position: relative; height: 100%; padding: clamp(24px, 6vh, 56px) clamp(20px, 5vw, 72px); }
 .eingang p { max-width: 15em; font-size: clamp(1.375rem, 2.3vw, 2.125rem); font-weight: 600; line-height: 1.18; letter-spacing: -.015em; }
 .eingang h1 { margin: 18vh 0 32px; font-size: clamp(4rem, 17vw, 16rem); }
@@ -39,8 +36,8 @@ h1, .wort { font-weight: 700; line-height: 1; letter-spacing: -.012em; font-kern
 /* Die Schilder werden von der Szene unter das jeweilige «g» gesetzt. */
 .drei nav a { position: absolute; left: 0; top: 0; width: 0; text-decoration: none; }
 .drei nav span { position: absolute; top: 0; }
-.drei nav .privat-ort span { right: -44px; }
-.drei nav .projekte-ort span { left: -44px; }
+.drei nav .privat-ort span { right: -40px; }
+.drei nav .projekte-ort span { left: -40px; }
 nav a { text-decoration: none; }
 nav a:active span { translate: 0 2px; }
 nav a:focus-visible { outline: 0; }
@@ -52,18 +49,18 @@ body:not([data-offen=""]) .eingang, [data-offen=""] .anmeldung { opacity: 0; vis
 .anmeldung { position: absolute; left: clamp(20px, 8vw, 130px); top: 50%; translate: 0 -50%; display: grid; grid-template-columns: minmax(0, 1fr); width: min(100vw - 40px, 360px); }
 h2 { margin-bottom: 24px; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
 label { margin-bottom: 6px; font-weight: 600; }
-input { height: 52px; margin-bottom: 18px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--weiss); color: #2b0d06; font: inherit; }
-.fehler { margin-bottom: 18px; padding: 12px 14px; border-radius: 4px; background: #4a0d04; color: var(--weiss); font-weight: 600; }
+input { height: 52px; margin-bottom: 18px; padding: 0 14px; border: 1px solid #7d848a; border-radius: 4px; background: #fff; color: var(--schrift); font: inherit; }
+.fehler { margin-bottom: 18px; padding: 12px 14px; border-radius: 4px; background: var(--rot); color: #fff; font-weight: 600; }
 .zurueck { justify-self: start; margin-top: 8px; padding: 12px 0; font-weight: 600; text-underline-offset: .25em; }
 
 /* Seiten hinter der Anmeldung */
-.flur main { min-height: max(100svh, 540px); padding: clamp(20px, 4vh, 40px) clamp(20px, 5vw, 72px) 64px; }
+.innen main { min-height: max(100svh, 540px); padding: clamp(20px, 4vh, 40px) clamp(20px, 5vw, 72px) 64px; }
 .leiste { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .leiste a { padding: 10px 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
 .leiste a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.leiste button { min-height: 44px; background: var(--schrift); color: var(--grund); }
-.flur h1 { margin: clamp(36px, 8vh, 88px) 0 clamp(40px, 9vh, 96px); font-size: clamp(4.25rem, 13vw, 12.5rem); }
-.flur h1.lang { font-size: clamp(3.5rem, 9.5vw, 9rem); line-height: 1.15; }
+.leiste button { min-height: 44px; background: var(--schrift); color: #fff; }
+.innen h1 { margin: clamp(36px, 8vh, 88px) 0 clamp(40px, 9vh, 96px); font-size: clamp(4.25rem, 13vw, 12.5rem); }
+.innen h1.lang { font-size: clamp(3.5rem, 9.5vw, 9rem); line-height: 1.15; }
 ul { padding: 0; list-style: none; }
 .eintraege { display: grid; gap: clamp(32px, 6vh, 60px); }
 .eintraege li > * { display: inline-block; text-decoration: none; }
@@ -71,7 +68,7 @@ ul { padding: 0; list-style: none; }
 .eintraege small { display: block; margin-top: 14px; font-size: 1.0625rem; font-weight: 600; }
 .bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 48px clamp(28px, 4vw, 60px); }
 .bilder a, .bilder li > span { display: block; text-decoration: none; }
-.bild { display: block; padding: 10px; background: var(--weiss); }
+.bild { display: block; padding: 10px; border-radius: 10px; background: var(--schrift); }
 .bild.koerper { background: none; }
 .bild img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .bilder strong { display: block; margin-top: 16px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
@@ -80,6 +77,7 @@ a:focus-visible .bild { outline: 3px solid var(--schrift); outline-offset: 6px; 
 .hinweis { font-size: 1.25rem; font-weight: 600; }
 
 @media (max-aspect-ratio: 95/100) {
+  .innen h1 { font-size: clamp(3.5rem, 20vw, 12.5rem); }
   .drei .eingang nav { position: absolute; left: 20px; right: 20px; bottom: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .drei nav a, .drei nav span { position: static; width: auto; }
   .drei nav span { display: grid; min-height: 56px; }
