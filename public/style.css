@@ -1,89 +1,68 @@
 @font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; }
 @view-transition { navigation: auto; }
 
-:root { --grund: #d9dcde; --schrift: #14171a; --blau: #0a4a8c; --gelb: #ffc72e; --rot: #b3240f; color-scheme: light; }
+/* Die einzige Farbe ist der Punkt: rot am Namen, blau bei Privat, gelb bei Projekte. */
+:root { --schrift: #14171a; --leise: #5b636a; --linie: #d8dcdf; --punkt: #d2321c; --rand: clamp(20px, 6vw, 96px); color-scheme: light; }
+.privat { --punkt: #0a4fa3; }
+.projekte { --punkt: #f5b400; }
 
 * { box-sizing: border-box; margin: 0; min-width: 0; }
-body { position: relative; min-height: max(100svh, 540px); overflow-x: hidden; background: var(--grund); color: var(--schrift); font: 1.0625rem/1.45 "Instrument Sans", system-ui, sans-serif; }
-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
-html:not(.drei) canvas { opacity: 0; }
-/* Der Text wartet kurz auf die 3D-Buchstaben. Kommen sie nicht, erscheint er von selbst. */
-@media (scripting: enabled) {
-  canvas, main { transition: opacity .4s; }
-  html:not(.drei) main { animation: warten 0s 2.5s backwards; }
-}
-@keyframes warten { from { opacity: 0; } }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--schrift); outline-offset: 3px; }
-main { position: relative; }
-h1, .wort { font-weight: 700; line-height: 1; letter-spacing: -.012em; font-kerning: none; font-variant-ligatures: none; overflow-wrap: anywhere; }
-/* Wo ein Körper liegt, bleibt der Text für Auswahl und Vorleser da, aber unsichtbar. */
-.koerper, .koerper img { color: transparent; opacity: 0; }
+body { display: grid; grid-template-rows: auto 1fr; min-height: 100svh; padding: 0 var(--rand); background: #fff; color: var(--schrift); font: 1.0625rem/1.45 "Instrument Sans", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid var(--schrift); outline-offset: 4px; }
+ul { padding: 0; list-style: none; }
+h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.punkt { color: var(--punkt); transition: color .2s; }
+.name { --punkt: #d2321c; }
+.name, .start h1 { view-transition-name: name; width: fit-content; }
 
-.knopf, button { display: inline-grid; place-items: center; min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 4px; background: var(--blau); color: #fff; font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: translate .1s; }
-.knopf:active, button:active { translate: 0 2px; }
-.knopf.gelb, [data-offen=projekte] button { background: var(--gelb); color: #2b1a00; }
+/* Startseite */
+.start { grid-template-rows: 1fr; }
+.start main { align-self: center; padding-block: 40px 8vh; }
+.start h1 { margin-left: -.05em; font-size: clamp(4rem, 15vw, 16rem); line-height: 1; letter-spacing: -.018em; white-space: nowrap; }
+.start nav { display: flex; gap: clamp(28px, 4vw, 56px); margin-top: clamp(28px, 5vh, 56px); }
+.start nav a { padding-block: 10px; font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; text-decoration-thickness: 1px; }
+.start nav a:hover { text-decoration-thickness: 3px; }
+.start:has(.zu-privat:is(:hover, :focus-visible)) { --punkt: #0a4fa3; }
+.start:has(.zu-projekte:is(:hover, :focus-visible)) { --punkt: #f5b400; }
 
-/* Startseite und Anmeldung */
-.start { height: max(100svh, 540px); }
-.start main { height: 100%; overflow: clip; pointer-events: none; }
-.start main :is(a, form) { pointer-events: auto; }
-.eingang { position: relative; height: 100%; padding: clamp(24px, 6vh, 56px) clamp(20px, 5vw, 72px); }
-.eingang p { max-width: 15em; font-size: clamp(1.375rem, 2.3vw, 2.125rem); font-weight: 600; line-height: 1.18; letter-spacing: -.015em; }
-.eingang h1 { margin: 18vh 0 32px; font-size: clamp(4rem, 17vw, 16rem); }
-.eingang nav { display: flex; gap: 12px; }
-.drei .eingang h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-/* Die Schilder werden von der Szene unter das jeweilige «g» gesetzt. */
-.drei nav a { position: absolute; left: 0; top: 0; width: 0; text-decoration: none; }
-.drei nav span { position: absolute; top: 0; }
-.drei nav .privat-ort span { right: -40px; }
-.drei nav .projekte-ort span { left: -40px; }
-nav a { text-decoration: none; }
-nav a:active span { translate: 0 2px; }
-nav a:focus-visible { outline: 0; }
-nav a:focus-visible span { outline: 3px solid var(--schrift); outline-offset: 3px; }
+/* Kopfzeile aller anderen Seiten */
+header { display: flex; justify-content: space-between; align-items: center; min-height: 88px; }
+.name { padding-block: 10px; font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; text-decoration: none; }
+button { min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 4px; background: var(--schrift); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { background: #343a40; }
+button:active { background: #000; }
+.abmelden, .abmelden:is(:hover, :active) { min-height: 44px; padding: 0; background: none; color: var(--schrift); font-weight: 500; }
+.abmelden:hover { text-decoration: underline; text-underline-offset: .25em; }
 
-/* Sichtbar sofort, damit das Feld den Cursor annimmt; versteckt erst nach dem Ausblenden. */
-.drei .eingang, .drei .anmeldung { transition: opacity .35s; }
-body:not([data-offen=""]) .eingang, [data-offen=""] .anmeldung { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
-.anmeldung { position: absolute; left: clamp(20px, 8vw, 130px); top: 50%; translate: 0 -50%; display: grid; grid-template-columns: minmax(0, 1fr); width: min(100vw - 40px, 360px); }
-h2 { margin-bottom: 24px; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
-label { margin-bottom: 6px; font-weight: 600; }
-input { height: 52px; margin-bottom: 18px; padding: 0 14px; border: 1px solid #7d848a; border-radius: 4px; background: #fff; color: var(--schrift); font: inherit; }
-.fehler { margin-bottom: 18px; padding: 12px 14px; border-radius: 4px; background: var(--rot); color: #fff; font-weight: 600; }
-.zurueck { justify-self: start; margin-top: 8px; padding: 12px 0; font-weight: 600; text-underline-offset: .25em; }
+/* Anmeldung */
+.anmelden main { width: min(100%, 360px); padding-block: clamp(32px, 14vh, 160px) 48px; }
+.anmelden h1 { margin-bottom: 32px; font-size: clamp(2.75rem, 5vw, 4rem); }
+.anmeldung { display: grid; }
+label { margin-bottom: 6px; font-weight: 500; }
+input { width: 100%; height: 52px; margin-bottom: 20px; padding: 0 14px; border: 1px solid #7d848a; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+input:focus-visible { border-color: var(--schrift); outline-offset: 0; }
+.fehler { margin-bottom: 20px; color: #b3240f; font-weight: 600; }
 
 /* Seiten hinter der Anmeldung */
-.innen main { min-height: max(100svh, 540px); padding: clamp(20px, 4vh, 40px) clamp(20px, 5vw, 72px) 64px; }
-.leiste { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.leiste a { padding: 10px 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
-.leiste a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.leiste button { min-height: 44px; background: var(--schrift); color: #fff; }
-.innen h1 { margin: clamp(36px, 8vh, 88px) 0 clamp(40px, 9vh, 96px); font-size: clamp(4.25rem, 13vw, 12.5rem); }
-.innen h1.lang { font-size: clamp(3.5rem, 9.5vw, 9rem); line-height: 1.15; }
-ul { padding: 0; list-style: none; }
-.eintraege { display: grid; gap: clamp(32px, 6vh, 60px); }
-.eintraege li > * { display: inline-block; text-decoration: none; }
-.wort { display: block; font-size: clamp(2.5rem, 6vw, 5.5rem); }
-.eintraege small { display: block; margin-top: 14px; font-size: 1.0625rem; font-weight: 600; }
-.bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 48px clamp(28px, 4vw, 60px); }
-.bilder a, .bilder li > span { display: block; text-decoration: none; }
-.bild { display: block; padding: 10px; border-radius: 10px; background: var(--schrift); }
-.bild.koerper { background: none; }
-.bild img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.bilder strong { display: block; margin-top: 16px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
-.bilder small { font-size: 1.0625rem; font-weight: 600; }
-a:focus-visible .bild { outline: 3px solid var(--schrift); outline-offset: 6px; }
-.hinweis { font-size: 1.25rem; font-weight: 600; }
+.innen main { padding-block: clamp(32px, 9vh, 104px) 72px; }
+.innen h1 { margin-bottom: clamp(36px, 7vh, 72px); font-size: clamp(2.75rem, 6vw, 5.5rem); }
+.zurueck { display: inline-block; margin-bottom: 8px; padding-block: 10px; font-weight: 500; }
+.eintraege li { border-top: 1px solid var(--linie); }
+.eintraege li:last-child { border-bottom: 1px solid var(--linie); }
+.eintraege li > * { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 32px; padding-block: 24px; text-decoration: none; }
+.eintraege strong { font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.eintraege li > span strong, small { color: var(--leise); }
+small { font-size: 1.0625rem; }
+.eintraege a:hover strong, .bilder a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 48px clamp(24px, 3vw, 48px); }
+.bilder li > * { display: block; text-decoration: none; }
+.bilder img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; margin-bottom: 16px; border: 1px solid var(--linie); border-radius: 4px; object-fit: cover; object-position: top; }
+.bilder strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.hinweis { font-size: 1.25rem; }
 
-@media (max-aspect-ratio: 95/100) {
-  .innen h1 { font-size: clamp(3.5rem, 20vw, 12.5rem); }
-  .drei .eingang nav { position: absolute; left: 20px; right: 20px; bottom: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .drei nav a, .drei nav span { position: static; width: auto; }
-  .drei nav span { display: grid; min-height: 56px; }
-  .anmeldung { top: auto; bottom: 24px; translate: none; right: 20px; width: auto; max-width: 440px; margin: 0 auto; left: 20px; }
-  h2 { margin-bottom: 14px; }
-  input { margin-bottom: 14px; }
+@media (max-width: 640px) {
+  .start h1 { font-size: 18.5vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }

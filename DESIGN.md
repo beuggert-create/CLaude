@@ -1,23 +1,17 @@
 # Gestaltung
 
-Der Name schwebt als runde, lackierte Buchstaben vor einer hellen Wand. Im Lack spiegeln sich die Leuchten eines Studios. Die zwei «g» sind die Eingänge.
+Schwarze Schrift auf Weiss, viel Platz, alles an derselben linken Kante. Die einzige Farbe ist der Punkt.
 
-**Zeichen:** Schwarzer Lack ist der Normalfall. Blau gehört zu Privat, Gelb zu Projekte: das «g», der Knopf und der Titel der Seite dahinter. Leere Einträge sind matt und grau. Der Punkt ist eine rote Kugel und geht dorthin, wo man hinzeigt.
+| Punkt | Farbe |
+| --- | --- |
+| hinter «beuggert.» | rot `#d2321c` |
+| Privat | blau `#0a4fa3` |
+| Projekte | gelb `#f5b400` |
 
-| Farbe | Lack | Fläche |
-| --- | --- | --- |
-| Wand | | `#d9dcde` |
-| Schrift, Einträge | `#0b0c0e` | `#14171a` |
-| Privat | `#0a4fa3` | `#0a4a8c` |
-| Projekte | `#ffbe12` | `#ffc72e` |
-| Kugel | `#d2321c` | |
-
-- Titel und Einträge sind 3D-Körper aus Instrument Sans 700. Kleine Schrift bleibt gewöhnlicher Text, 600, nie unter 17 px.
-- Bilder hängen in schwarz lackierten Platten an der Wand.
-- Knöpfe und Felder sind flach, Ecken 4 px.
-- Körper neigen sich zur Maus, das Gewählte kommt nach vorn. Bewegung nur als Antwort auf Maus, Tastatur oder Eingabe. Mit «Bewegung reduzieren» springt alles direkt ans Ziel.
+- Zeigt man auf der Startseite auf einen Eingang, nimmt der Punkt dessen Farbe an.
+- Schrift: Instrument Sans (SIL OFL). Titel 600, Einträge 500, Text 400, nie unter 17 px.
+- Einträge sind Zeilen mit feinen Linien, leere sind grau. Projekte zeigen Bilder ohne Rahmen und Schatten.
+- Knöpfe schwarz, Ecken 4 px. Bewegung nur beim Seitenwechsel und am Punkt.
 - Der Name steht immer klein und mit Punkt: «beuggert.»
 
-**Nicht verwenden:** weitere Lackfarben, farbige Wände, Symbole neben Text, Texturen.
-
-Schrift: Instrument Sans, Lizenz SIL OFL.
+**Nicht verwenden:** weitere Farben, farbige Flächen, Schatten, Symbole, 3D, JavaScript.

@@ -3,8 +3,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ESCAPES[c]);
 
 const TITLES = { privat: 'Privat', projekte: 'Projekte' };
 
-// Das Skript legt den Text als 3D-Körper aus. Ohne 3D bleibt die Seite gewöhnlicher Text.
-function layout({ title, body, script, attrs }) {
+function layout({ title, area = '', page, body }) {
   return `<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -12,51 +11,53 @@ function layout({ title, body, script, attrs }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/icon.svg">
+<link rel="icon" href="/img/icon.svg?v=2">
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="/3d/three.core.js">
-<link rel="stylesheet" href="/style.css">
-<script type="module" src="/3d/${script}.js"></script>
+<link rel="stylesheet" href="/style.css?v=2">
 </head>
-<body ${attrs}>
-<canvas aria-hidden="true"></canvas>
+<body class="${page} ${area}">
 ${body}
 </body>
 </html>
 `;
 }
 
-// Startseite und Anmeldung sind dieselbe Szene, darum steht immer beides im HTML.
-function entrance(area, { name = '', error = '' } = {}) {
+const DOT = '<span class="punkt">.</span>';
+const NAME = `beuggert${DOT}`;
+
+export function homePage() {
   return layout({
-    title: area ? `${TITLES[area]} anmelden` : 'beuggert.',
-    script: 'eingang',
-    attrs: `class="start" data-offen="${area}"`,
+    title: 'beuggert.',
+    page: 'start',
     body: `<main>
-  <div class="eingang">
-    <p>Zugang zu meinen Dateien, Apps und Projekten.</p>
-    <h1>beuggert.</h1>
-    <nav aria-label="Anmelden">
-      <a class="privat-ort" href="/login/privat"><span class="knopf">Privat</span></a>
-      <a class="projekte-ort" href="/login/projekte"><span class="knopf gelb">Projekte</span></a>
-    </nav>
-  </div>
-  <form class="anmeldung" method="post" action="/login/${area || 'privat'}">
-    <h2>${TITLES[area] ?? ''}</h2>
-    ${error ? `<p class="fehler" role="alert">${esc(error)}</p>` : ''}
-    <label for="name">Benutzername</label>
-    <input id="name" name="name" value="${esc(name)}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required>
-    <label for="password">Passwort</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
-    <button>Anmelden</button>
-    <a class="zurueck" href="/">Zurück</a>
-  </form>
+  <h1>${NAME}</h1>
+  <nav aria-label="Anmelden">
+    <a class="zu-privat" href="/login/privat">Privat</a>
+    <a class="zu-projekte" href="/login/projekte">Projekte</a>
+  </nav>
 </main>`,
   });
 }
 
-export const homePage = () => entrance('');
-export const loginPage = entrance;
+export function loginPage(area, { name = '', error = '' } = {}) {
+  return layout({
+    title: `${TITLES[area]} anmelden`,
+    area,
+    page: 'anmelden',
+    body: `<header><a class="name" href="/">${NAME}</a></header>
+<main>
+  <h1>${TITLES[area]}${DOT}</h1>
+  <form class="anmeldung" method="post" action="/login/${area}">
+    ${error ? `<p class="fehler" role="alert">${esc(error)}</p>` : ''}
+    <label for="name">Benutzername</label>
+    <input id="name" name="name" value="${esc(name)}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required${name ? '' : ' autofocus'}>
+    <label for="password">Passwort</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required${name ? ' autofocus' : ''}>
+    <button>Anmelden</button>
+  </form>
+</main>`,
+  });
+}
 
 const isWebAddress = url => /^https?:\/\//i.test(url ?? '');
 
@@ -68,61 +69,57 @@ export const slugOf = title => String(title ?? '').toLowerCase()
 
 const pictureUrl = (area, file) => `/${area}/bilder/${encodeURIComponent(file)}`;
 
-function wallPage({ title, area = '', back, logout = '', list }) {
+function innerPage({ title, area = '', back = '', logout = '', list }) {
   return layout({
     title,
-    script: 'wand',
-    attrs: `class="innen" data-bereich="${area}"`,
-    body: `<main>
-  <div class="leiste">${back}${logout}</div>
-  <h1${title.length > 9 ? ' class="lang"' : ''} data-block="titel">${esc(title)}</h1>
+    area,
+    page: 'innen',
+    body: `<header><a class="name" href="/">${NAME}</a>${logout}</header>
+<main>
+  ${back}<h1>${esc(title)}${DOT}</h1>
   ${list}
 </main>`,
   });
 }
 
-const logoutOf = area => `<form method="post" action="/logout/${area}"><button>Abmelden</button></form>`;
+const logoutOf = area => `<form method="post" action="/logout/${area}"><button class="abmelden">Abmelden</button></form>`;
 const NOTHING = '<p class="hinweis">Hier ist noch nichts freigegeben.</p>';
 
-// Einträge mit Ziel sind schwarz lackiert, leere matt in der Farbe der Wand.
 export function areaPage(area, entries) {
   const items = entries.map(e => {
     const href = e.items ? `/${area}/${slugOf(e.title)}` : isWebAddress(e.url) && e.url;
     const text = e.text || (href ? '' : 'noch leer');
-    const word = `<span class="wort" data-block="${href ? 'eintrag' : 'leer'}">${esc(e.title)}</span>${text ? `<small>${esc(text)}</small>` : ''}`;
-    return `<li>${href ? `<a data-hebt href="${esc(href)}" rel="noreferrer">${word}</a>` : `<span data-hebt>${word}</span>`}</li>`;
+    const line = `<strong>${esc(e.title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}`;
+    return `<li>${href ? `<a href="${esc(href)}" rel="noreferrer">${line}</a>` : `<span>${line}</span>`}</li>`;
   }).join('\n');
-  return wallPage({
+  return innerPage({
     title: TITLES[area],
     area,
-    back: '<a href="/">beuggert.</a>',
     logout: logoutOf(area),
     list: items ? `<ul class="eintraege">${items}</ul>` : NOTHING,
   });
 }
 
-// Jeder Eintrag eines Projekts ist eine Platte mit seinem Bild.
 export function projectPage(area, project) {
   const items = project.items.map(e => {
-    const picture = `${e.image ? `<span class="bild"><img src="${esc(pictureUrl(area, e.image))}" alt=""></span>` : ''}
+    const picture = `${e.image ? `<img src="${esc(pictureUrl(area, e.image))}" alt="" width="1440" height="900">` : ''}
       <strong>${esc(e.title)}</strong>${e.text ? `<small>${esc(e.text)}</small>` : ''}`;
     return `<li>${isWebAddress(e.url)
-      ? `<a data-hebt href="${esc(e.url)}" target="_blank" rel="noreferrer">${picture}</a>`
-      : `<span data-hebt>${picture}</span>`}</li>`;
+      ? `<a href="${esc(e.url)}" target="_blank" rel="noreferrer">${picture}</a>`
+      : `<span>${picture}</span>`}</li>`;
   }).join('\n');
-  return wallPage({
+  return innerPage({
     title: String(project.title),
     area,
-    back: `<a href="/${area}">${TITLES[area]}</a>`,
+    back: `<a class="zurueck" href="/${area}">${TITLES[area]}</a>`,
     logout: logoutOf(area),
     list: items ? `<ul class="bilder">${items}</ul>` : NOTHING,
   });
 }
 
 export function notFoundPage() {
-  return wallPage({
+  return innerPage({
     title: 'Hier ist nichts',
-    back: '<a href="/">beuggert.</a>',
     list: '<p class="hinweis">Diese Seite gibt es nicht. <a href="/">Zur Startseite</a></p>',
   });
 }
