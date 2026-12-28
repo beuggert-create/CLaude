@@ -34,8 +34,8 @@ before(async () => {
     projekte: [{ title: 'Offen' }, { title: '<b>Fett</b>', url: 'javascript:alert(1)' },
       { title: 'Zürich & Söhne', items: [{ title: 'Bild', image: 'a.jpg', url: 'https://example.com/app' }] }],
   }));
-  await mkdir(join(dataDir, 'bilder'));
-  await writeFile(join(dataDir, 'bilder', 'a.jpg'), 'bild');
+  await mkdir(join(dataDir, 'bilder', 'projekte'), { recursive: true });
+  await writeFile(join(dataDir, 'bilder', 'projekte', 'a.jpg'), 'bild');
 });
 after(() => servers.forEach(s => s.close()));
 
@@ -113,7 +113,7 @@ test('a project page and its pictures open only after login', async () => {
   assert.match(await (await get('/projekte', cookie)).text(), /href="\/projekte\/zuerich-soehne"/);
   assert.match(await (await get(page, cookie)).text(), /src="\/projekte\/bilder\/a\.jpg"/);
   assert.equal(await (await get('/projekte/bilder/a.jpg', cookie)).text(), 'bild');
-  for (const path of ['/projekte/offen', '/projekte/bilder/..%2Fusers.json', '/projekte/bilder/..%2F..%2Fa.jpg']) {
+  for (const path of ['/projekte/offen', '/projekte/bilder/..%2F..%2Fusers.json', '/projekte/bilder/..%2F..%2Fa.jpg']) {
     assert.equal((await get(path, cookie)).status, 404);
   }
 });

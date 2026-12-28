@@ -162,17 +162,18 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
       if (path === `/login/${area}`) return session ? redirect(res, `/${area}`) : html(res, 200, loginPage(area));
       if (!session) return redirect(res, `/login/${area}`);
       const entries = (await content())[area] ?? [];
-      return html(res, 200, areaPage(area, session.name, entries));
+      return html(res, 200, areaPage(area, entries));
     }
-    if (path.startsWith('/projekte/')) {
-      if (!await sessionOf(req, 'projekte')) return redirect(res, '/login/projekte');
-      const rest = path.slice('/projekte/'.length);
+    const inside = AREAS.find(a => path.startsWith(`/${a}/`));
+    if (inside) {
+      if (!await sessionOf(req, inside)) return redirect(res, `/login/${inside}`);
+      const rest = path.slice(inside.length + 2);
       if (rest.startsWith('bilder/')) {
         return serveFile(res, rest.slice('bilder/'.length), req.method === 'HEAD',
-          { root: resolve(dataDir, 'bilder'), cache: 'private, no-cache' });
+          { root: resolve(dataDir, 'bilder', inside), cache: 'private, no-cache' });
       }
-      const project = ((await content()).projekte ?? []).find(e => e.items && slugOf(e.title) === rest);
-      return project ? html(res, 200, projectPage(project)) : html(res, 404, notFoundPage());
+      const project = ((await content())[inside] ?? []).find(e => e.items && slugOf(e.title) === rest);
+      return project ? html(res, 200, projectPage(inside, project)) : html(res, 404, notFoundPage());
     }
     return serveFile(res, path, req.method === 'HEAD');
   }
