@@ -13,11 +13,15 @@ npm start                         # http://localhost:3080
 
 `data/` enthält Zugänge und Links. Der Ordner gehört nicht ins Repository.
 
-- `content.json`: die Einträge der beiden Bereiche. Jeder Eintrag wird eine Tür; `text` und `url` sind freiwillig. Mit `items` (Liste mit `title`, `text`, `url`, `image`) öffnet die Tür eine eigene Seite mit gerahmten Bildern. Änderungen gelten sofort.
-- `bilder/privat/` und `bilder/projekte/`: die Bilder zu `image` und `relief` (fertiges Titelbild statt eingelassener Schrift), nur nach der Anmeldung im jeweiligen Bereich abrufbar.
+- `content.json`: die Einträge der beiden Bereiche. Jeder Eintrag liegt als 3D-Wort auf dem Boden; `text` und `url` sind freiwillig. Mit `items` (Liste mit `title`, `text`, `url`, `image`) öffnet er eine eigene Seite mit Bildplatten. Änderungen gelten sofort.
+- `bilder/privat/` und `bilder/projekte/`: die Bilder zu `image`, nur nach der Anmeldung im jeweiligen Bereich abrufbar.
 - `users.json`: Zugänge, Passwörter nur als scrypt-Hash. Verwalten mit `npm run user add|remove|list`. Ein neues Passwort beendet bestehende Sitzungen.
 
 Sitzungen dauern 12 Stunden und enden bei einem Neustart. Nach 8 Fehlversuchen ist die Anmeldung für 15 Minuten gesperrt.
+
+## 3D
+
+`public/3d/` enthält [three.js](https://threejs.org) 0.188 (MIT) und zwei eigene Szenen: `eingang.js` (Startseite und Anmeldung) und `boden.js` (alle Seiten dahinter). `schrift.js` sind die Buchstabenumrisse aus Instrument Sans. Titel und Einträge stehen als Text im HTML; ohne JavaScript oder WebGL bleibt dieser Text sichtbar und alles bedienbar.
 
 ## Auf dem VPS
 

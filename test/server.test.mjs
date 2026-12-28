@@ -117,3 +117,14 @@ test('a project page and its pictures open only after login', async () => {
     assert.equal((await get(path, cookie)).status, 404);
   }
 });
+
+test('the 3D scripts are allowed by the page and arrive compressed', async () => {
+  const { get } = await start();
+  const page = await get('/');
+  assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
+  const src = (await page.text()).match(/<script type="module" src="([^"]+)"/)[1];
+  const res = await fetch(new URL(src, page.url), { headers: { 'accept-encoding': 'br' } });
+  assert.match(res.headers.get('content-type'), /javascript/);
+  assert.equal(res.headers.get('content-encoding'), 'br');
+  assert.match(await res.text(), /import/);
+});

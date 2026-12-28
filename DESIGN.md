@@ -1,21 +1,21 @@
 # Gestaltung
 
-Die Seite ist ein Gebäude aus Sichtbeton. Wer sich anmeldet, geht durch eine Tür. Jede Seite zeigt dieselbe Wand im selben Licht (von oben links); nur was davor ist, wechselt.
+Der Name liegt als Buchstabenblöcke auf einem farbigen Boden, von schräg oben gesehen, im Licht von oben links. Die zwei «g» sind die Eingänge.
 
-**Zeichen:** Türen gehen auf, wenn sie irgendwohin führen: beim Zeigen darauf, und auf der Anmeldung einen Spalt, sobald Name und Passwort ausgefüllt sind. Türen ohne Ziel bleiben zu und tragen «noch leer».
+**Zeichen:** Was irgendwohin führt, hat eine eigene Farbe und hebt sich beim Zeigen vom Boden. Alles andere hat die Farbe des Bodens. Leere Einträge liegen fast flach darin. Der Punkt ist eine Kugel und rollt dorthin, wo man hinzeigt.
 
-| Material | Wofür |
-| --- | --- |
-| Relief (Bild aus Licht und Schatten) | Titel jeder Seite, immer gleiche Schriftgrösse, auf der Fuge im Beton |
-| Eingelassene Schrift `.engraved` | alle kleine Schrift auf der Wand; dunkel, damit sie lesbar ist (rund 4,7:1 auf dem Beton) |
-| Graues Schild `--plate` | Beschriftung von Türen und Bildern, «Abmelden» |
-| Blaue Tür `--blue` | alles Private |
-| Gelbe Tür `--yellow` | alle Projekte |
-| Dunkler Rahmen | Bilder von Seiten und Apps |
-| Nische (heller Grund, Schatten innen) | Eingabefelder |
+| Ort | Boden | Einträge |
+| --- | --- | --- |
+| Start, Anmeldung, Seite nicht gefunden | Rot | blaues «g» Privat, gelbes «g» Projekte |
+| Projekte und jedes Projekt | Gelb | Rot |
+| Privat | Blau | Creme |
 
-- Schrift: Instrument Sans, 600 und 700, Text 400. Lizenz: SIL OFL.
-- Ecken: 3 px. Schatten fallen nach unten rechts.
+- Titel und Einträge sind 3D-Körper aus Instrument Sans 700. Kleine Schrift bleibt gewöhnlicher Text, 600, nie unter 17 px.
+- Bilder liegen als cremefarbene Platten auf dem Boden.
+- Knöpfe und Felder sind flach, Ecken 4 px.
+- Bewegung nur als Antwort auf Maus, Tastatur oder Eingabe. Mit «Bewegung reduzieren» springt alles direkt ans Ziel.
 - Der Name steht immer klein und mit Punkt: «beuggert.»
 
-**Nicht verwenden:** weisse Flächen oder Karten auf der Wand, Chrom und Spiegelungen, Schrauben, eine dritte Türfarbe, Symbole neben Text.
+**Nicht verwenden:** weitere Bodenfarben, Karten mit Schatten, Symbole neben Text, Texturen auf dem Boden.
+
+Schrift: Instrument Sans, Lizenz SIL OFL.

@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { brotliCompress, constants } from 'node:zlib';
 import { AREAS, findUser, readUsers } from './users.mjs';
 import { areaPage, homePage, loginPage, notFoundPage, projectPage, slugOf } from './views.mjs';
 
@@ -10,6 +12,7 @@ const PUBLIC = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.jpg': 'image/jpeg',
+  '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
@@ -22,13 +25,22 @@ const MAX_CHECKS = 4;
 
 const HEADERS = {
   'Content-Security-Policy':
-    "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'same-origin',
 };
 
 // One IPv6 connection owns a whole /64, so that prefix counts as one visitor.
 const visitor = ip => (ip.includes(':') && !ip.startsWith('::ffff:') ? ip.split(':').slice(0, 4).join(':') : ip);
+
+// The 3D scripts are large and change only with a deploy, so each is compressed once.
+const compressed = new Map();
+const brotli = (file, data) => {
+  if (!compressed.has(file)) {
+    compressed.set(file, promisify(brotliCompress)(data, { params: { [constants.BROTLI_PARAM_QUALITY]: 9 } }));
+  }
+  return compressed.get(file);
+};
 
 const sha = text => createHash('sha256').update(text).digest('hex');
 
@@ -122,7 +134,7 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
     redirect(res, `/${area}`);
   }
 
-  async function serveFile(res, path, headOnly, { root = PUBLIC, cache = 'public, max-age=3600' } = {}) {
+  async function serveFile(res, path, headOnly, { root = PUBLIC, cache = 'public, max-age=3600', brotliOk = false } = {}) {
     const file = normalizePath(join(root, path));
     const type = TYPES[extname(file)];
     if (!type || !file.startsWith(root + sep)) return html(res, 404, notFoundPage());
@@ -132,8 +144,16 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
     } catch {
       return html(res, 404, notFoundPage());
     }
+    const headers = {};
+    if (extname(file) === '.js') {
+      headers.Vary = 'Accept-Encoding';
+      if (brotliOk) {
+        data = await brotli(file, data);
+        headers['Content-Encoding'] = 'br';
+      }
+    }
     res.writeHead(200, {
-      ...HEADERS, 'Content-Type': type, 'Content-Length': data.length, 'Cache-Control': cache,
+      ...HEADERS, ...headers, 'Content-Type': type, 'Content-Length': data.length, 'Cache-Control': cache,
     });
     res.end(headOnly ? undefined : data);
   }
@@ -175,7 +195,7 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
       const project = ((await content())[inside] ?? []).find(e => e.items && slugOf(e.title) === rest);
       return project ? html(res, 200, projectPage(inside, project)) : html(res, 404, notFoundPage());
     }
-    return serveFile(res, path, req.method === 'HEAD');
+    return serveFile(res, path, req.method === 'HEAD', { brotliOk: /\bbr\b/.test(req.headers['accept-encoding'] ?? '') });
   }
 
   return createServer((req, res) => {
