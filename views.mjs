@@ -14,9 +14,9 @@ function layout({ title, area = '', page, body }) {
 <title>${esc(title)}</title>
 <meta name="theme-color" content="#16181a">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/icon.svg?v=7">
+<link rel="icon" href="/img/icon.svg?v=8">
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body class="${page} ${area}">
 ${body}
@@ -35,8 +35,8 @@ export function homePage() {
     body: `<main>
   <h1>${NAME}</h1>
   <nav aria-label="Anmelden">
-    <a class="zu-privat" href="/login/privat">Privat</a>
-    <a class="zu-projekte" href="/login/projekte">Projekte</a>
+    <a class="zu-privat" href="/login/privat">Privat${DOT}</a>
+    <a class="zu-projekte" href="/login/projekte">Projekte${DOT}</a>
   </nav>
 </main>`,
   });

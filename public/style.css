@@ -3,8 +3,8 @@
 
 /* Helle Schrift auf Carbon. Die einzige Farbe ist der Punkt: rot am Namen, blau bei Privat, gelb bei Projekte. */
 :root { --grund: #16181a; --schrift: #bcc1c6; --leise: #959ca3; --linie: #4a4f55; --punkt: #ff4b33; --rand: clamp(20px, 6vw, 96px); color-scheme: dark; }
-.privat { --punkt: #4c97ff; }
-.projekte { --punkt: #f5b400; }
+.privat, .zu-privat { --punkt: #4c97ff; }
+.projekte, .zu-projekte { --punkt: #f5b400; }
 
 * { box-sizing: border-box; margin: 0; min-width: 0; }
 body { display: grid; grid-template-rows: auto 1fr; min-height: 100svh; padding: 0 var(--rand); background: linear-gradient(115deg, rgb(255 255 255 / .1), transparent 38%, transparent 62%, rgb(255 255 255 / .06)), url("/img/carbon.svg") var(--grund); color: var(--schrift); font: 1.0625rem/1.45 "Instrument Sans", system-ui, sans-serif; }
@@ -14,9 +14,9 @@ ul { padding: 0; list-style: none; }
 h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
 /* Grau geprägt: helle Kante oben links, dunkle Flanke unten rechts, Schatten auf dem Carbon. */
 body { text-shadow: 0 1px 0 #4d5257, 0 2px 3px #000; }
-h1, .name { text-shadow: -.004em -.005em 0 #f2f4f5, .0036em .0046em 0 #979da3, .0072em .0092em 0 #8d9298, .0108em .0138em 0 #82888e, .0144em .0184em 0 #787d83, .0180em .0230em 0 #6e7378, .0216em .0276em 0 #63686e, .0252em .0322em 0 #595e63, .0288em .0368em 0 #4f5358, .0324em .0414em 0 #44494e, .0360em .0460em 0 #3a3e43, .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
+h1, .name, .start nav a { text-shadow: -.004em -.005em 0 #f2f4f5, .0036em .0046em 0 #979da3, .0072em .0092em 0 #8d9298, .0108em .0138em 0 #82888e, .0144em .0184em 0 #787d83, .0180em .0230em 0 #6e7378, .0216em .0276em 0 #63686e, .0252em .0322em 0 #595e63, .0288em .0368em 0 #4f5358, .0324em .0414em 0 #44494e, .0360em .0460em 0 #3a3e43, .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
 /* Der Punkt bleibt Text, gezeichnet wird ein Kreis auf der Grundlinie. */
-h1 .punkt, .name .punkt { position: relative; color: transparent; text-shadow: none; }
+.punkt { position: relative; color: transparent; text-shadow: none; }
 .punkt::after { content: ""; position: absolute; left: .065em; bottom: .25em; width: .195em; height: .195em; border-radius: 50%; background: var(--punkt); transition: background .2s; box-shadow: -.003em -.004em 0 color-mix(in srgb, var(--punkt), #fff 45%), .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 48%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 54%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 60%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 66%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 72%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 78%), .04em .06em .04em #000, .07em .11em .14em rgb(0 0 0 / .85); }
 button, .knopf, input { text-shadow: none; }
 .name { --punkt: #ff4b33; }
@@ -26,11 +26,9 @@ button, .knopf, input { text-shadow: none; }
 .start { grid-template-rows: 1fr; }
 .start main { align-self: center; padding-block: 40px 8vh; }
 .start h1 { margin-left: -.05em; font-size: clamp(4rem, 15vw, 16rem); line-height: 1; letter-spacing: .012em; white-space: nowrap; }
-.start nav { display: flex; gap: clamp(28px, 4vw, 56px); margin-top: clamp(28px, 5vh, 56px); }
-.start nav a { padding-block: 10px; font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; text-decoration-thickness: 1px; }
-.start nav a:hover { text-decoration-thickness: 3px; }
-.start:has(.zu-privat:is(:hover, :focus-visible)) { --punkt: #4c97ff; }
-.start:has(.zu-projekte:is(:hover, :focus-visible)) { --punkt: #f5b400; }
+.start nav { display: flex; flex-wrap: wrap; gap: 12px clamp(32px, 5vw, 80px); margin-top: clamp(28px, 5vh, 56px); }
+.start nav a { padding-block: 10px; font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 600; line-height: 1.1; text-decoration: none; transition: color .2s; }
+.start nav a:hover { color: #fff; }
 
 /* Kopfzeile aller anderen Seiten */
 header { display: flex; justify-content: space-between; align-items: center; min-height: 88px; }

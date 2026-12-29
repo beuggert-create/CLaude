@@ -8,7 +8,7 @@ Graue Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, al
 | Privat | blau `#4c97ff` |
 | Projekte | gelb `#f5b400` |
 
-- Zeigt man auf der Startseite auf einen Eingang, nimmt der Punkt dessen Farbe an.
+- Auf der Startseite tragen «Privat» und «Projekte» dieselbe Prägung und ihren eigenen Punkt.
 - Schrift: Instrument Sans (SIL OFL). Titel 600, Einträge 500, Text 400, nie unter 17 px.
 - Schrift grau `#bcc1c6` und geprägt: Titel und Name mit heller Kante, dunkler Flanke und Schatten (`text-shadow` in em), kleiner Text nur mit feiner Kante.
 - Einträge sind Zeilen mit feinen Linien, leere sind grau. Projekte zeigen Bilder ohne Rahmen und Schatten.
