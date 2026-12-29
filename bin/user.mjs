@@ -4,7 +4,7 @@
 //                     node bin/user.mjs list
 import { mkdir } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
-import { AREAS, hashPassword, normalize, readUsers, saveUsers } from '../users.mjs';
+import { AREAS, hashPassword, isManager, normalize, readUsers, saveUsers } from '../users.mjs';
 
 const dir = process.env.DATA_DIR ?? 'data';
 const [command, area, rawName] = process.argv.slice(2);
@@ -30,10 +30,11 @@ function askHidden(question) {
 const users = await readUsers(dir);
 
 if (command === 'list') {
-  for (const u of users) console.log(`${u.area}\t${u.name}`);
+  for (const u of users) console.log(`${u.area}\t${u.name}${isManager(u) ? '' : '\teingeschränkt'}`);
 } else if (command === 'add' || command === 'remove') {
   if (!AREAS.includes(area) || !rawName) fail(`Aufruf: user.mjs ${command} <${AREAS.join('|')}> <name>`);
   const name = normalize(rawName);
+  const known = users.find(u => u.area === area && u.name === name);
   const others = users.filter(u => !(u.area === area && u.name === name));
   if (command === 'remove') {
     if (others.length === users.length) fail(`«${name}» gibt es im Bereich ${area} nicht.`);
@@ -43,7 +44,7 @@ if (command === 'list') {
     const password = await askHidden('Passwort (mindestens 12 Zeichen): ');
     if (password.length < 12) fail('Das Passwort ist zu kurz.');
     await mkdir(dir, { recursive: true, mode: 0o700 });
-    await saveUsers(dir, [...others, { area, name, ...(await hashPassword(password)) }]);
+    await saveUsers(dir, [...others, { ...known, area, name, ...(await hashPassword(password)) }]);
     console.log(`«${name}» kann sich jetzt unter /login/${area} anmelden.`);
   }
 } else {

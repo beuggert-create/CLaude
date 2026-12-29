@@ -17,6 +17,12 @@ npm start                         # http://localhost:3080
 - `bilder/privat/` und `bilder/projekte/`: die Bilder zu `image`, nur nach der Anmeldung im jeweiligen Bereich abrufbar.
 - `users.json`: Zugänge, Passwörter nur als scrypt-Hash. Verwalten mit `npm run user add|remove|list`. Ein neues Passwort beendet bestehende Sitzungen.
 
+## Benutzer für «Projekte»
+
+Wer mit `npm run user add projekte …` angelegt wurde, sieht alles und verwaltet unter `/benutzer` weitere Benutzer: Name, Passwort und welche Einträge sichtbar sind. In `users.json` haben diese ein Feld `sees`. Neue oder umbenannte Einträge sehen sie erst nach der Freigabe. «Privat» bleibt ihnen verschlossen.
+
+Die Freigabe gilt für die Einträge und ihre Bilder auf dieser Website, nicht für die verlinkten Seiten.
+
 Sitzungen dauern 12 Stunden und enden bei einem Neustart. Nach 8 Fehlversuchen ist die Anmeldung für 15 Minuten gesperrt.
 
 ## Auf dem VPS

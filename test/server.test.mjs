@@ -124,3 +124,60 @@ test('pages work without scripts and forbid them', async () => {
   assert.match(page.headers.get('content-security-policy'), /^default-src 'none'; style-src/);
   assert.doesNotMatch(await page.text(), /<script/);
 });
+
+const key = (...parts) => JSON.stringify(parts);
+
+test('a manager adds a guest who sees only what was released', async () => {
+  const { get, post, login } = await start();
+  const { cookie } = await login('projekte', 'beat');
+  const add = form => post('/benutzer/neu', form, { cookie });
+  assert.match(await (await get('/projekte', cookie)).text(), /href="\/benutzer"/);
+  assert.match(await (await get('/benutzer/neu', cookie)).text(), /Zürich &amp; Söhne/);
+  assert.equal((await add({ name: 'Anna', password: 'kurz' })).status, 400);
+  assert.equal((await add({ name: '../x', password: PASSWORD })).status, 400);
+  assert.equal((await add({ name: 'Beat', password: PASSWORD })).status, 400);
+  assert.equal((await add({ name: 'Anna', password: PASSWORD, sees: 'erfunden' })).status, 303);
+  assert.equal((await add({ name: 'anna', password: PASSWORD })).status, 400);
+
+  const anna = (await login('projekte', 'anna')).cookie;
+  assert.equal((await login('privat', 'anna')).res.status, 401);
+  assert.match(await (await get('/projekte', anna)).text(), /noch nichts freigegeben/);
+  for (const path of ['/projekte/zuerich-soehne', '/projekte/bilder/a.jpg', '/benutzer', '/benutzer/neu', '/benutzer/bearbeiten/anna']) {
+    assert.equal((await get(path, anna)).status, 404, path);
+  }
+  assert.equal((await post('/benutzer/bearbeiten/anna', { sees: key('Zürich & Söhne', '', 'Bild', '') }, { cookie: anna })).status, 404);
+
+  // A change applies at once and keeps the password.
+  assert.equal((await post('/benutzer/bearbeiten/anna', { sees: key('Zürich & Söhne', '', 'Bild', '') }, { cookie })).status, 303);
+  const list = await (await get('/projekte', anna)).text();
+  assert.match(list, /zuerich-soehne/);
+  assert.doesNotMatch(list, /Offen|Fett|benutzer/);
+  assert.equal((await get('/projekte/bilder/a.jpg', anna)).status, 200);
+  assert.match(await (await get('/benutzer', cookie)).text(), /sieht 1 von 2/);
+});
+
+test('a new password or deletion ends the session of a guest', async () => {
+  const { get, post, login } = await start();
+  const { cookie } = await login('projekte', 'beat');
+  await post('/benutzer/neu', { name: 'Jörg M.', password: PASSWORD }, { cookie });
+  const page = `/benutzer/bearbeiten/${encodeURIComponent('jörg m.')}`;
+  const first = (await login('projekte', 'Jörg M.')).cookie;
+  assert.equal((await post(page, { password: 'ein-neues-passwort' }, { cookie })).status, 303);
+  assert.equal((await get('/projekte', first)).status, 303);
+  const second = (await login('projekte', 'jörg m.', 'ein-neues-passwort')).cookie;
+  assert.equal((await get('/projekte', second)).status, 200);
+  assert.equal((await post(page.replace('bearbeiten', 'loeschen'), {}, { cookie })).status, 303);
+  assert.equal((await get('/projekte', second)).status, 303);
+  assert.equal((await get(page, cookie)).status, 404);
+});
+
+test('user management needs a manager of «Projekte» and refuses other sites', async () => {
+  const { get, post, login } = await start();
+  const privat = (await login('privat', 'beat')).cookie;
+  for (const cookie of [undefined, privat]) assert.equal((await get('/benutzer', cookie)).headers.get('location'), '/login/projekte');
+  const { cookie } = await login('projekte', 'beat');
+  const res = await post('/benutzer/neu', { name: 'fremd', password: PASSWORD }, { cookie, origin: 'https://example.com' });
+  assert.equal(res.status, 403);
+  for (const action of ['bearbeiten', 'loeschen']) assert.equal((await post(`/benutzer/${action}/beat`, {}, { cookie })).status, 404);
+  assert.equal((await login('projekte', 'beat')).res.status, 303);
+});

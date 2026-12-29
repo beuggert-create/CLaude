@@ -1,3 +1,5 @@
+import { isManager } from './users.mjs';
+
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ESCAPES[c]);
 
@@ -11,9 +13,9 @@ function layout({ title, area = '', page, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/icon.svg?v=2">
+<link rel="icon" href="/img/icon.svg?v=3">
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body class="${page} ${area}">
 ${body}
@@ -76,7 +78,7 @@ function innerPage({ title, area = '', back = '', logout = '', list }) {
     page: 'innen',
     body: `<header><a class="name" href="/">${NAME}</a>${logout}</header>
 <main>
-  ${back}<h1>${esc(title)}${DOT}</h1>
+  ${back}<h1>${esc(title)}${title.endsWith('?') ? '' : DOT}</h1>
   ${list}
 </main>`,
   });
@@ -85,7 +87,7 @@ function innerPage({ title, area = '', back = '', logout = '', list }) {
 const logoutOf = area => `<form method="post" action="/logout/${area}"><button class="abmelden">Abmelden</button></form>`;
 const NOTHING = '<p class="hinweis">Hier ist noch nichts freigegeben.</p>';
 
-export function areaPage(area, entries) {
+export function areaPage(area, entries, { manager = false } = {}) {
   const items = entries.map(e => {
     const href = e.items ? `/${area}/${slugOf(e.title)}` : isWebAddress(e.url) && e.url;
     const text = e.text || (href ? '' : 'noch leer');
@@ -95,7 +97,7 @@ export function areaPage(area, entries) {
   return innerPage({
     title: TITLES[area],
     area,
-    logout: logoutOf(area),
+    logout: manager ? `<div class="konto"><a href="/benutzer">Benutzer</a>${logoutOf(area)}</div>` : logoutOf(area),
     list: items ? `<ul class="eintraege">${items}</ul>` : NOTHING,
   });
 }
@@ -114,6 +116,57 @@ export function projectPage(area, project) {
     back: `<a class="zurueck" href="/${area}">${TITLES[area]}</a>`,
     logout: logoutOf(area),
     list: items ? `<ul class="bilder">${items}</ul>` : NOTHING,
+  });
+}
+
+const managePage = page => innerPage({ area: 'projekte', logout: logoutOf('projekte'), ...page });
+const editPath = (action, user) => `/benutzer/${action}/${encodeURIComponent(user.name)}`;
+
+export function usersPage(users, groups) {
+  const keys = groups.flatMap(g => g.choices.map(c => c.key));
+  const items = users.toSorted((a, b) => isManager(b) - isManager(a) || a.name.localeCompare(b.name, 'de')).map(u => {
+    const count = keys.filter(key => u.sees?.includes(key)).length;
+    const text = isManager(u) ? 'verwaltet und sieht alles' : count ? `sieht ${count} von ${keys.length}` : 'sieht noch nichts';
+    const line = `<strong>${esc(u.name)}</strong><small>${text}</small>`;
+    return `<li>${isManager(u) ? `<span>${line}</span>` : `<a href="${editPath('bearbeiten', u)}">${line}</a>`}</li>`;
+  }).join('\n');
+  return managePage({
+    title: 'Benutzer',
+    back: '<a class="zurueck" href="/projekte">Projekte</a>',
+    list: `<ul class="eintraege">${items}</ul>
+  <p class="aktionen"><a class="knopf" href="/benutzer/neu">Neuer Benutzer</a></p>`,
+  });
+}
+
+/** user: the guest being edited, or none for a new one. name and sees: what was entered before an error. */
+export function userPage(groups, { user, name = '', sees = user?.sees ?? [], error = '' } = {}) {
+  const choices = groups.map(g => `<fieldset>
+      <legend>${esc(g.title)}</legend>
+      ${g.choices.map(c => `<label class="wahl"><input type="checkbox" name="sees" value="${esc(c.key)}"${sees.includes(c.key) ? ' checked' : ''}>
+        <span>${esc(c.title)}${c.text ? ` <small>${esc(c.text)}</small>` : ''}</span></label>`).join('\n')}
+    </fieldset>`).join('\n');
+  return managePage({
+    title: user ? user.name : 'Neuer Benutzer',
+    back: '<a class="zurueck" href="/benutzer">Benutzer</a>',
+    list: `<form class="benutzer" method="post" action="${user ? editPath('bearbeiten', user) : '/benutzer/neu'}" autocomplete="off">
+    ${error ? `<p class="fehler" role="alert">${esc(error)}</p>` : ''}
+    ${user ? '' : `<label for="name">Benutzername</label>
+    <input id="name" name="name" value="${esc(name)}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" required>`}
+    <label for="password">${user ? 'Neues Passwort' : 'Passwort'}</label>
+    <input id="password" name="password" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="10" maxlength="200" aria-describedby="regel"${user ? '' : ' required'}>
+    <p id="regel" class="regel">Mindestens 10 Zeichen.${user ? ' Leer lassen, wenn es gleich bleibt.' : ' Notiere es, später ist es nicht mehr sichtbar.'}</p>
+    <h2>Sichtbar</h2>
+    ${choices || '<p>Es gibt noch keine Einträge.</p>'}
+    <p class="aktionen"><button>Speichern</button>${user ? `<a href="${editPath('loeschen', user)}">Benutzer löschen</a>` : ''}</p>
+  </form>`,
+  });
+}
+
+export function userDeletePage(user) {
+  return managePage({
+    title: `«${user.name}» löschen?`,
+    list: `<p class="hinweis">Die Anmeldung funktioniert danach sofort nicht mehr.</p>
+  <form class="aktionen" method="post" action="${editPath('loeschen', user)}"><button>Löschen</button><a href="${editPath('bearbeiten', user)}">Abbrechen</a></form>`,
   });
 }
 

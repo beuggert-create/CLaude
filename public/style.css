@@ -29,11 +29,15 @@ h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.035em; text-wrap: ba
 /* Kopfzeile aller anderen Seiten */
 header { display: flex; justify-content: space-between; align-items: center; min-height: 88px; }
 .name { padding-block: 10px; font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; text-decoration: none; }
-button { min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 4px; background: var(--schrift); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-button:hover { background: #343a40; }
-button:active { background: #000; }
+button, .knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 4px; background: var(--schrift); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+button:hover, .knopf:hover { background: #343a40; }
+button:active, .knopf:active { background: #000; }
 .abmelden, .abmelden:is(:hover, :active) { min-height: 44px; padding: 0; background: none; color: var(--schrift); font-weight: 500; }
 .abmelden:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+.konto { display: flex; align-items: center; gap: 28px; }
+.konto a { padding-block: 10px; font-weight: 500; text-decoration: none; }
+.konto a:hover { text-decoration: underline; }
 
 /* Anmeldung */
 .anmelden main { width: min(100%, 360px); padding-block: clamp(32px, 14vh, 160px) 48px; }
@@ -59,6 +63,18 @@ small { font-size: 1.0625rem; }
 .bilder li > * { display: block; text-decoration: none; }
 .bilder img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; margin-bottom: 16px; border: 1px solid var(--linie); border-radius: 4px; object-fit: cover; object-position: top; }
 .bilder strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+
+/* Benutzerverwaltung */
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
+.aktionen a:not(.knopf) { padding-block: 10px; }
+.benutzer { display: grid; max-width: 560px; }
+.regel { margin: -10px 0 0; color: var(--leise); }
+h2 { margin-top: 48px; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 500; letter-spacing: -.02em; }
+fieldset { margin-top: 20px; padding: 0; border: 0; }
+legend { padding: 0 0 8px; font-weight: 600; }
+.wahl { display: flex; align-items: center; gap: 14px; margin: 0; padding-block: 14px; border-top: 1px solid var(--linie); cursor: pointer; }
+.wahl:last-child { border-bottom: 1px solid var(--linie); }
+.wahl input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--schrift); }
 .hinweis { font-size: 1.25rem; }
 
 @media (max-width: 640px) {

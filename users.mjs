@@ -7,7 +7,7 @@ const derive = promisify(scrypt);
 const COST = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 
 export const AREAS = ['privat', 'projekte'];
-export const normalize = name => String(name).trim().toLowerCase();
+export const normalize = name => String(name).normalize('NFC').trim().toLowerCase();
 
 export async function readUsers(dir) {
   try {
@@ -23,6 +23,17 @@ export async function saveUsers(dir, users) {
   await writeFile(`${file}.tmp`, JSON.stringify(users, null, 2) + '\n', { mode: 0o600 });
   await rename(`${file}.tmp`, file);
 }
+
+// Changes run one after another, so none overwrites another.
+let lastChange = Promise.resolve();
+export function changeUsers(dir, change) {
+  const run = lastChange.then(async () => saveUsers(dir, change(await readUsers(dir))));
+  lastChange = run.catch(() => {});
+  return run;
+}
+
+/** Users without `sees` see everything and manage the others; `sees` lists the keys of visible entries. */
+export const isManager = user => !user.sees;
 
 export async function hashPassword(password) {
   const salt = randomBytes(16);
