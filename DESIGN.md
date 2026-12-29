@@ -1,6 +1,6 @@
 # Gestaltung
 
-Graue Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, alles an derselben linken Kante. Die einzige Farbe ist der Punkt.
+Graue Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, alles an derselben linken Kante. Die einzige Farbe ist der runde Punkt.
 
 | Punkt | Farbe |
 | --- | --- |

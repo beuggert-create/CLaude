@@ -15,9 +15,10 @@ h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.012em; text-wrap: ba
 /* Grau geprägt: helle Kante oben links, dunkle Flanke unten rechts, Schatten auf dem Carbon. */
 body { text-shadow: 0 1px 0 #4d5257, 0 2px 3px #000; }
 h1, .name { text-shadow: -.004em -.005em 0 #f2f4f5, .0036em .0046em 0 #979da3, .0072em .0092em 0 #8d9298, .0108em .0138em 0 #82888e, .0144em .0184em 0 #787d83, .0180em .0230em 0 #6e7378, .0216em .0276em 0 #63686e, .0252em .0322em 0 #595e63, .0288em .0368em 0 #4f5358, .0324em .0414em 0 #44494e, .0360em .0460em 0 #3a3e43, .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
-h1 .punkt, .name .punkt { text-shadow: -.004em -.005em 0 color-mix(in srgb, var(--punkt), #fff 50%), .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 20%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 25%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 30%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 35%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 40%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 45%), .0252em .0322em 0 color-mix(in srgb, var(--punkt), #000 50%), .0288em .0368em 0 color-mix(in srgb, var(--punkt), #000 55%), .0324em .0414em 0 color-mix(in srgb, var(--punkt), #000 60%), .0360em .0460em 0 color-mix(in srgb, var(--punkt), #000 65%), .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
+/* Der Punkt bleibt Text, gezeichnet wird ein Kreis auf der Grundlinie. */
+h1 .punkt, .name .punkt { position: relative; color: transparent; text-shadow: none; }
+.punkt::after { content: ""; position: absolute; left: .065em; bottom: .25em; width: .195em; height: .195em; border-radius: 50%; background: var(--punkt); transition: background .2s; box-shadow: -.003em -.004em 0 color-mix(in srgb, var(--punkt), #fff 45%), .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 48%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 54%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 60%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 66%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 72%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 78%), .04em .06em .04em #000, .07em .11em .14em rgb(0 0 0 / .85); }
 button, .knopf, input { text-shadow: none; }
-.punkt { color: var(--punkt); transition: color .2s; }
 .name { --punkt: #ff4b33; }
 .name, .start h1 { view-transition-name: name; width: fit-content; }
 
@@ -87,5 +88,5 @@ legend { padding: 0 0 8px; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  * { transition: none !important; }
+  *, ::after { transition: none !important; }
 }
