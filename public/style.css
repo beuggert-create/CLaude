@@ -2,7 +2,7 @@
 @view-transition { navigation: auto; }
 
 /* Helle Schrift auf Carbon. Die einzige Farbe ist der Punkt: rot am Namen, blau bei Privat, gelb bei Projekte. */
-:root { --grund: #16181a; --schrift: #f4f5f6; --leise: #b4babf; --linie: #4a4f55; --punkt: #ff4b33; --rand: clamp(20px, 6vw, 96px); color-scheme: dark; }
+:root { --grund: #16181a; --schrift: #fff; --leise: #b4babf; --linie: #4a4f55; --punkt: #ff4b33; --rand: clamp(20px, 6vw, 96px); color-scheme: dark; }
 .privat { --punkt: #4c97ff; }
 .projekte { --punkt: #f5b400; }
 
@@ -12,6 +12,11 @@ a { color: inherit; text-underline-offset: .25em; }
 :focus-visible { outline: 2px solid var(--schrift); outline-offset: 4px; }
 ul { padding: 0; list-style: none; }
 h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+/* Weiss geprägt: graue Flanke unten rechts, Schatten auf dem Carbon. */
+body { text-shadow: 0 -1px 0 rgb(0 0 0 / .5), 0 1px 0 #7b8187, 0 2px 3px #000; }
+h1, .name { text-shadow: .0036em .0046em 0 #e3e6e8, .0072em .0092em 0 #cfd3d6, .0108em .0138em 0 #b8bdc1, .0144em .0184em 0 #9ea4a9, .0180em .0230em 0 #83898f, .0216em .0276em 0 #666c72, .035em .05em .035em #000, .06em .1em .14em rgb(0 0 0 / .8); }
+h1 .punkt, .name .punkt { text-shadow: .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 12%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 22%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 32%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 42%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 52%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 62%), .035em .05em .035em #000, .06em .1em .14em rgb(0 0 0 / .8); }
+button, .knopf, input { text-shadow: none; }
 .punkt { color: var(--punkt); transition: color .2s; }
 .name { --punkt: #ff4b33; }
 .name, .start h1 { view-transition-name: name; width: fit-content; }
@@ -19,7 +24,7 @@ h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.035em; text-wrap: ba
 /* Startseite */
 .start { grid-template-rows: 1fr; }
 .start main { align-self: center; padding-block: 40px 8vh; }
-.start h1 { margin-left: -.05em; font-size: clamp(4rem, 15vw, 16rem); line-height: 1; letter-spacing: -.018em; white-space: nowrap; }
+.start h1 { margin-left: -.05em; font-size: clamp(4rem, 15vw, 16rem); line-height: 1; letter-spacing: 0; white-space: nowrap; }
 .start nav { display: flex; gap: clamp(28px, 4vw, 56px); margin-top: clamp(28px, 5vh, 56px); }
 .start nav a { padding-block: 10px; font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; text-decoration-thickness: 1px; }
 .start nav a:hover { text-decoration-thickness: 3px; }
