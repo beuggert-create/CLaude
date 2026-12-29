@@ -14,7 +14,7 @@ ul { padding: 0; list-style: none; }
 h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
 /* Grau geprägt: helle Kante oben links, dunkle Flanke unten rechts, Schatten auf dem Carbon. */
 body { text-shadow: 0 1px 0 #4d5257, 0 2px 3px #000; }
-h1, .name, .start nav a { text-shadow: -.004em -.005em 0 #f2f4f5, .0036em .0046em 0 #979da3, .0072em .0092em 0 #8d9298, .0108em .0138em 0 #82888e, .0144em .0184em 0 #787d83, .0180em .0230em 0 #6e7378, .0216em .0276em 0 #63686e, .0252em .0322em 0 #595e63, .0288em .0368em 0 #4f5358, .0324em .0414em 0 #44494e, .0360em .0460em 0 #3a3e43, .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
+h1, h2, legend, .name, .start nav a, .eintraege strong, .bilder strong { text-shadow: -.004em -.005em 0 #f2f4f5, .0036em .0046em 0 #979da3, .0072em .0092em 0 #8d9298, .0108em .0138em 0 #82888e, .0144em .0184em 0 #787d83, .0180em .0230em 0 #6e7378, .0216em .0276em 0 #63686e, .0252em .0322em 0 #595e63, .0288em .0368em 0 #4f5358, .0324em .0414em 0 #44494e, .0360em .0460em 0 #3a3e43, .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
 /* Der Punkt bleibt Text, gezeichnet wird ein Kreis auf der Grundlinie. */
 .punkt { position: relative; color: transparent; text-shadow: none; }
 .punkt::after { content: ""; position: absolute; left: .065em; bottom: .25em; width: .195em; height: .195em; border-radius: 50%; background: var(--punkt); transition: background .2s; box-shadow: -.003em -.004em 0 color-mix(in srgb, var(--punkt), #fff 45%), .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 48%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 54%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 60%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 66%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 72%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 78%), .04em .06em .04em #000, .07em .11em .14em rgb(0 0 0 / .85); }
@@ -59,23 +59,22 @@ input:focus-visible { border-color: var(--schrift); outline-offset: 0; }
 .eintraege li { border-top: 1px solid var(--linie); }
 .eintraege li:last-child { border-bottom: 1px solid var(--linie); }
 .eintraege li > * { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 32px; padding-block: 24px; text-decoration: none; }
-.eintraege strong { font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
-.eintraege li > span strong, small { color: var(--leise); }
-small { font-size: 1.0625rem; }
-.eintraege a:hover strong, .bilder a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.eintraege strong { font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: -.012em; transition: color .2s; }
+small { color: var(--leise); font-size: 1.0625rem; }
+.eintraege a:hover strong, .bilder a:hover strong { color: #fff; }
 .bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 48px clamp(24px, 3vw, 48px); }
 .bilder li > * { display: block; text-decoration: none; }
 .bilder img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; margin-bottom: 16px; border: 1px solid var(--linie); border-radius: 4px; object-fit: cover; object-position: top; }
-.bilder strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.bilder strong { display: block; font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -.012em; transition: color .2s; }
 
 /* Benutzerverwaltung */
 .aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
 .aktionen a:not(.knopf) { padding-block: 10px; }
 .benutzer { display: grid; max-width: 560px; }
 .regel { margin: -10px 0 0; color: var(--leise); }
-h2 { margin-top: 48px; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 500; letter-spacing: -.02em; }
+h2 { margin-top: 48px; font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: -.012em; }
 fieldset { margin-top: 20px; padding: 0; border: 0; }
-legend { padding: 0 0 8px; font-weight: 600; }
+legend { padding: 0 0 12px; font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -.012em; }
 .wahl { display: flex; align-items: center; gap: 14px; margin: 0; padding-block: 14px; border-top: 1px solid var(--linie); cursor: pointer; }
 .wahl:last-child { border-bottom: 1px solid var(--linie); }
 .wahl input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--schrift); }

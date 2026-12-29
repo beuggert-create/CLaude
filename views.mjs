@@ -14,9 +14,9 @@ function layout({ title, area = '', page, body }) {
 <title>${esc(title)}</title>
 <meta name="theme-color" content="#16181a">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/icon.svg?v=8">
+<link rel="icon" href="/img/icon.svg?v=9">
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body class="${page} ${area}">
 ${body}
@@ -92,7 +92,7 @@ export function areaPage(area, entries, { manager = false } = {}) {
   const items = entries.map(e => {
     const href = e.items ? `/${area}/${slugOf(e.title)}` : isWebAddress(e.url) && e.url;
     const text = e.text || (href ? '' : 'noch leer');
-    const line = `<strong>${esc(e.title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}`;
+    const line = `<strong>${esc(e.title)}${DOT}</strong>${text ? `<small>${esc(text)}</small>` : ''}`;
     return `<li>${href ? `<a href="${esc(href)}" rel="noreferrer">${line}</a>` : `<span>${line}</span>`}</li>`;
   }).join('\n');
   return innerPage({
@@ -106,7 +106,7 @@ export function areaPage(area, entries, { manager = false } = {}) {
 export function projectPage(area, project) {
   const items = project.items.map(e => {
     const picture = `${e.image ? `<img src="${esc(pictureUrl(area, e.image))}" alt="" width="1440" height="900">` : ''}
-      <strong>${esc(e.title)}</strong>${e.text ? `<small>${esc(e.text)}</small>` : ''}`;
+      <strong>${esc(e.title)}${DOT}</strong>${e.text ? `<small>${esc(e.text)}</small>` : ''}`;
     return `<li>${isWebAddress(e.url)
       ? `<a href="${esc(e.url)}" target="_blank" rel="noreferrer">${picture}</a>`
       : `<span>${picture}</span>`}</li>`;
@@ -128,7 +128,7 @@ export function usersPage(users, groups) {
   const items = users.toSorted((a, b) => isManager(b) - isManager(a) || a.name.localeCompare(b.name, 'de')).map(u => {
     const count = keys.filter(key => u.sees?.includes(key)).length;
     const text = isManager(u) ? 'verwaltet und sieht alles' : count ? `sieht ${count} von ${keys.length}` : 'sieht noch nichts';
-    const line = `<strong>${esc(u.name)}</strong><small>${text}</small>`;
+    const line = `<strong>${esc(u.name)}${DOT}</strong><small>${text}</small>`;
     return `<li>${isManager(u) ? `<span>${line}</span>` : `<a href="${editPath('bearbeiten', u)}">${line}</a>`}</li>`;
   }).join('\n');
   return managePage({
@@ -142,7 +142,7 @@ export function usersPage(users, groups) {
 /** user: the guest being edited, or none for a new one. name and sees: what was entered before an error. */
 export function userPage(groups, { user, name = '', sees = user?.sees ?? [], error = '' } = {}) {
   const choices = groups.map(g => `<fieldset>
-      <legend>${esc(g.title)}</legend>
+      <legend>${esc(g.title)}${DOT}</legend>
       ${g.choices.map(c => `<label class="wahl"><input type="checkbox" name="sees" value="${esc(c.key)}"${sees.includes(c.key) ? ' checked' : ''}>
         <span>${esc(c.title)}${c.text ? ` <small>${esc(c.text)}</small>` : ''}</span></label>`).join('\n')}
     </fieldset>`).join('\n');
@@ -156,7 +156,7 @@ export function userPage(groups, { user, name = '', sees = user?.sees ?? [], err
     <label for="password">${user ? 'Neues Passwort' : 'Passwort'}</label>
     <input id="password" name="password" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="10" maxlength="200" aria-describedby="regel"${user ? '' : ' required'}>
     <p id="regel" class="regel">Mindestens 10 Zeichen.${user ? ' Leer lassen, wenn es gleich bleibt.' : ' Notiere es, später ist es nicht mehr sichtbar.'}</p>
-    <h2>Sichtbar</h2>
+    <h2>Sichtbar${DOT}</h2>
     ${choices || '<p>Es gibt noch keine Einträge.</p>'}
     <p class="aktionen"><button>Speichern</button>${user ? `<a href="${editPath('loeschen', user)}">Benutzer löschen</a>` : ''}</p>
   </form>`,

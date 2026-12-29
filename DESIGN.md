@@ -9,9 +9,9 @@ Graue Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, al
 | Projekte | gelb `#f5b400` |
 
 - Auf der Startseite tragen «Privat» und «Projekte» dieselbe Prägung und ihren eigenen Punkt.
-- Schrift: Instrument Sans (SIL OFL). Titel 600, Einträge 500, Text 400, nie unter 17 px.
-- Schrift grau `#bcc1c6` und geprägt: Titel und Name mit heller Kante, dunkler Flanke und Schatten (`text-shadow` in em), kleiner Text nur mit feiner Kante.
-- Einträge sind Zeilen mit feinen Linien, leere sind grau. Projekte zeigen Bilder ohne Rahmen und Schatten.
+- Schrift: Instrument Sans (SIL OFL). Titel 600, Einträge 600, Text 400, nie unter 17 px.
+- Schrift grau `#bcc1c6` und geprägt: der Name und alle Titel, auch die der Einträge, mit rundem Punkt, heller Kante, dunkler Flanke und Schatten (`text-shadow` in em), kleiner Text nur mit feiner Kante.
+- Einträge sind Zeilen mit feinen Linien. Projekte zeigen Bilder ohne Rahmen und Schatten.
 - Knöpfe hell, Ecken 4 px. Bewegung nur beim Seitenwechsel und am Punkt.
 - Der Name steht immer klein und mit Punkt: «beuggert.»
 
