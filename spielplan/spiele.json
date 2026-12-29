@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-28 05:44",
- "tage": ["2026-12-28", "2026-12-29", "2026-12-30"],
+ "stand": "2026-12-29 05:44",
+ "tage": ["2026-12-29", "2026-12-30", "2026-12-31"],
  "laender": ["Schweiz", "Deutschland", "England", "Italien", "Portugal", "Belgien", "Schottland"],
  "pause": "Schweiz und Deutschland haben Winterpause.",
  "hinweise": [
@@ -11,9 +11,6 @@
   ["2026-12-29", "20:30", "England", "Premier League", "Hull City", "Leeds United", 0, "Sky"],
   ["2026-12-29", "20:30", "England", "Premier League", "Tottenham", "Brighton", 0, "Sky, Canal+"],
   ["2026-12-29", "21:15", "England", "Premier League", "Everton", "Manchester City", 1, "Sky, Canal+"],
-  ["2026-12-28", "19:00", "Portugal", "Liga Portugal", "Marítimo", "Sporting Braga", 0, "Sky, Sportdigital"],
-  ["2026-12-28", "19:45", "Portugal", "Liga Portugal", "Gil Vicente", "Arouca", 0, ""],
-  ["2026-12-28", "21:45", "Portugal", "Liga Portugal", "FC Porto", "Nacional", 1, "Sportdigital, OneFootball"],
   ["2026-12-29", "19:45", "Portugal", "Liga Portugal", "Casa Pia", "Famalicão", 0, ""],
   ["2026-12-29", "21:45", "Portugal", "Liga Portugal", "Benfica", "Sporting", 1, "Sky, DAZN, Sportdigital, OneFootball"],
   ["2026-12-29", "19:00", "England", "Championship", "Wrexham", "Blackburn", 0, ""],
@@ -41,7 +38,8 @@
   ["2026-12-30", "20:45", "Schottland", "Premiership", "St. Johnstone", "Hearts", 0, ""],
   ["2026-12-30", "20:45", "Schottland", "Premiership", "Aberdeen", "Motherwell", 0, ""],
   ["2026-12-30", "20:45", "Schottland", "Premiership", "Hibernian", "St. Mirren", 0, ""],
-  ["2026-12-30", "20:45", "Schottland", "Premiership", "Kilmarnock", "Falkirk", 0, ""]
+  ["2026-12-30", "20:45", "Schottland", "Premiership", "Kilmarnock", "Falkirk", 0, ""],
+  ["2026-12-31", "12:00", "Portugal", "Taça de Portugal", "Felgueiras", "Estrela da Amadora", 0, ""]
  ],
  "naechste": [
   ["2027-01-16", "18:00", "Schweiz", "Super League", "Servette", "FC Thun", 0, "blue Sport"],
