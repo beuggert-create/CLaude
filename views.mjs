@@ -12,10 +12,11 @@ function layout({ title, area = '', page, body }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="theme-color" content="#16181a">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/icon.svg?v=3">
+<link rel="icon" href="/img/icon.svg?v=4">
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body class="${page} ${area}">
 ${body}
