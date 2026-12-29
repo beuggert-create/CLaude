@@ -2,7 +2,7 @@
 @view-transition { navigation: auto; }
 
 /* Helle Schrift auf Carbon. Die einzige Farbe ist der Punkt: rot am Namen, blau bei Privat, gelb bei Projekte. */
-:root { --grund: #16181a; --schrift: #fff; --leise: #b4babf; --linie: #4a4f55; --punkt: #ff4b33; --rand: clamp(20px, 6vw, 96px); color-scheme: dark; }
+:root { --grund: #16181a; --schrift: #bcc1c6; --leise: #959ca3; --linie: #4a4f55; --punkt: #ff4b33; --rand: clamp(20px, 6vw, 96px); color-scheme: dark; }
 .privat { --punkt: #4c97ff; }
 .projekte { --punkt: #f5b400; }
 
@@ -11,11 +11,11 @@ body { display: grid; grid-template-rows: auto 1fr; min-height: 100svh; padding:
 a { color: inherit; text-underline-offset: .25em; }
 :focus-visible { outline: 2px solid var(--schrift); outline-offset: 4px; }
 ul { padding: 0; list-style: none; }
-h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
-/* Weiss geprägt: graue Flanke unten rechts, Schatten auf dem Carbon. */
-body { text-shadow: 0 -1px 0 rgb(0 0 0 / .5), 0 1px 0 #7b8187, 0 2px 3px #000; }
-h1, .name { text-shadow: .0036em .0046em 0 #e3e6e8, .0072em .0092em 0 #cfd3d6, .0108em .0138em 0 #b8bdc1, .0144em .0184em 0 #9ea4a9, .0180em .0230em 0 #83898f, .0216em .0276em 0 #666c72, .035em .05em .035em #000, .06em .1em .14em rgb(0 0 0 / .8); }
-h1 .punkt, .name .punkt { text-shadow: .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 12%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 22%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 32%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 42%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 52%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 62%), .035em .05em .035em #000, .06em .1em .14em rgb(0 0 0 / .8); }
+h1 { font-weight: 600; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+/* Grau geprägt: helle Kante oben links, dunkle Flanke unten rechts, Schatten auf dem Carbon. */
+body { text-shadow: 0 1px 0 #4d5257, 0 2px 3px #000; }
+h1, .name { text-shadow: -.004em -.005em 0 #f2f4f5, .0036em .0046em 0 #979da3, .0072em .0092em 0 #8d9298, .0108em .0138em 0 #82888e, .0144em .0184em 0 #787d83, .0180em .0230em 0 #6e7378, .0216em .0276em 0 #63686e, .0252em .0322em 0 #595e63, .0288em .0368em 0 #4f5358, .0324em .0414em 0 #44494e, .0360em .0460em 0 #3a3e43, .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
+h1 .punkt, .name .punkt { text-shadow: -.004em -.005em 0 color-mix(in srgb, var(--punkt), #fff 50%), .0036em .0046em 0 color-mix(in srgb, var(--punkt), #000 20%), .0072em .0092em 0 color-mix(in srgb, var(--punkt), #000 25%), .0108em .0138em 0 color-mix(in srgb, var(--punkt), #000 30%), .0144em .0184em 0 color-mix(in srgb, var(--punkt), #000 35%), .0180em .0230em 0 color-mix(in srgb, var(--punkt), #000 40%), .0216em .0276em 0 color-mix(in srgb, var(--punkt), #000 45%), .0252em .0322em 0 color-mix(in srgb, var(--punkt), #000 50%), .0288em .0368em 0 color-mix(in srgb, var(--punkt), #000 55%), .0324em .0414em 0 color-mix(in srgb, var(--punkt), #000 60%), .0360em .0460em 0 color-mix(in srgb, var(--punkt), #000 65%), .05em .07em .04em #000, .08em .13em .16em rgb(0 0 0 / .85); }
 button, .knopf, input { text-shadow: none; }
 .punkt { color: var(--punkt); transition: color .2s; }
 .name { --punkt: #ff4b33; }
@@ -24,7 +24,7 @@ button, .knopf, input { text-shadow: none; }
 /* Startseite */
 .start { grid-template-rows: 1fr; }
 .start main { align-self: center; padding-block: 40px 8vh; }
-.start h1 { margin-left: -.05em; font-size: clamp(4rem, 15vw, 16rem); line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.start h1 { margin-left: -.05em; font-size: clamp(4rem, 15vw, 16rem); line-height: 1; letter-spacing: .012em; white-space: nowrap; }
 .start nav { display: flex; gap: clamp(28px, 4vw, 56px); margin-top: clamp(28px, 5vh, 56px); }
 .start nav a { padding-block: 10px; font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; text-decoration-thickness: 1px; }
 .start nav a:hover { text-decoration-thickness: 3px; }
@@ -35,8 +35,8 @@ button, .knopf, input { text-shadow: none; }
 header { display: flex; justify-content: space-between; align-items: center; min-height: 88px; }
 .name { padding-block: 10px; font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; text-decoration: none; }
 button, .knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 4px; background: var(--schrift); color: var(--grund); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
-button:hover, .knopf:hover { background: #d5d8db; }
-button:active, .knopf:active { background: #b4babf; }
+button:hover, .knopf:hover { background: #d8dcdf; }
+button:active, .knopf:active { background: #9aa0a6; }
 .abmelden, .abmelden:is(:hover, :active) { min-height: 44px; padding: 0; background: none; color: var(--schrift); font-weight: 500; }
 .abmelden:hover { text-decoration: underline; text-underline-offset: .25em; }
 

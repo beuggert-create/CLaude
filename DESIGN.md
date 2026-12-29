@@ -1,6 +1,6 @@
 # Gestaltung
 
-Helle Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, alles an derselben linken Kante. Die einzige Farbe ist der Punkt.
+Graue Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, alles an derselben linken Kante. Die einzige Farbe ist der Punkt.
 
 | Punkt | Farbe |
 | --- | --- |
@@ -10,7 +10,7 @@ Helle Schrift auf Carbon (`public/img/carbon.svg`, Köpergewebe), viel Platz, al
 
 - Zeigt man auf der Startseite auf einen Eingang, nimmt der Punkt dessen Farbe an.
 - Schrift: Instrument Sans (SIL OFL). Titel 600, Einträge 500, Text 400, nie unter 17 px.
-- Schrift reinweiss und geprägt: Titel und Name mit grauer Flanke und Schatten (`text-shadow` in em), kleiner Text nur mit feiner Kante.
+- Schrift grau `#bcc1c6` und geprägt: Titel und Name mit heller Kante, dunkler Flanke und Schatten (`text-shadow` in em), kleiner Text nur mit feiner Kante.
 - Einträge sind Zeilen mit feinen Linien, leere sind grau. Projekte zeigen Bilder ohne Rahmen und Schatten.
 - Knöpfe hell, Ecken 4 px. Bewegung nur beim Seitenwechsel und am Punkt.
 - Der Name steht immer klein und mit Punkt: «beuggert.»
