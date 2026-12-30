@@ -15,6 +15,7 @@ npm start                         # http://localhost:3080
 
 - `content.json`: die Einträge der beiden Bereiche. Jeder Eintrag ist eine Zeile; `text` und `url` sind freiwillig. Mit `items` (Liste mit `title`, `text`, `url`, `image`) öffnet er eine eigene Seite mit Bildern. Änderungen gelten sofort.
 - `bilder/privat/` und `bilder/projekte/`: die Bilder zu `image`, nur nach der Anmeldung im jeweiligen Bereich abrufbar.
+- `dateien/privat/` und `dateien/projekte/`: ZIP-Dateien zum Herunterladen, nur nach der Anmeldung. Als `url` steht dann `/privat/dateien/NAME.zip`.
 - `users.json`: Zugänge, Passwörter nur als scrypt-Hash. Verwalten mit `npm run user add|remove|list`. Ein neues Passwort beendet bestehende Sitzungen.
 
 ## Benutzer für «Projekte»

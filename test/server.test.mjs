@@ -15,7 +15,8 @@ async function start(options = {}) {
   servers.push(server);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const get = (path, cookie) => fetch(base + path, { redirect: 'manual', headers: cookie ? { cookie } : {} });
+  const get = (path, cookie, headers = {}) =>
+    fetch(base + path, { redirect: 'manual', headers: { ...headers, ...(cookie && { cookie }) } });
   const post = (path, form = {}, headers = {}) =>
     fetch(base + path, { method: 'POST', redirect: 'manual', body: new URLSearchParams(form), headers: { origin: base, ...headers } });
   const login = async (area, name, password = PASSWORD) => {
@@ -115,6 +116,31 @@ test('a project page and its pictures open only after login', async () => {
   assert.equal(await (await get('/projekte/bilder/a.jpg', cookie)).text(), 'bild');
   for (const path of ['/projekte/offen', '/projekte/bilder/..%2F..%2Fusers.json', '/projekte/bilder/..%2F..%2Fa.jpg']) {
     assert.equal((await get(path, cookie)).status, 404);
+  }
+});
+
+test('downloads open only after login and can be resumed', async () => {
+  await mkdir(join(dataDir, 'dateien', 'privat'), { recursive: true });
+  await writeFile(join(dataDir, 'dateien', 'privat', 'spiel.zip'), '0123456789');
+  const { get, login } = await start();
+  const path = '/privat/dateien/spiel.zip';
+  assert.equal((await get(path)).headers.get('location'), '/login/privat');
+  assert.equal((await get(path, (await login('projekte', 'beat')).cookie)).status, 303);
+  const { cookie } = await login('privat', 'beat');
+  const all = await get(path, cookie);
+  assert.equal(all.headers.get('content-length'), '10');
+  assert.match(all.headers.get('content-disposition'), /^attachment;.*spiel\.zip$/);
+  assert.equal(await all.text(), '0123456789');
+  const range = (value, more) => get(path, cookie, { range: value, ...more });
+  const rest = await range('bytes=4-');
+  assert.equal(rest.status, 206);
+  assert.equal(rest.headers.get('content-range'), 'bytes 4-9/10');
+  assert.equal(await rest.text(), '456789');
+  assert.equal(await (await range('bytes=2-3')).text(), '23');
+  assert.equal((await range('bytes=10-')).status, 416);
+  assert.equal((await range('bytes=4-', { 'if-range': '"alt"' })).status, 200);
+  for (const bad of ['fehlt.zip', '..%2F..%2Fusers.json', '..%2F..%2Fcontent.json']) {
+    assert.equal((await get(`/privat/dateien/${bad}`, cookie)).status, 404);
   }
 });
 

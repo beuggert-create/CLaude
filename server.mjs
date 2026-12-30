@@ -1,10 +1,11 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
+import { basename, extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { choicesOf, offersFile, showsPicture, visibleTo } from './access.mjs';
 import { findApp, serveApp } from './apps.mjs';
-import { choicesOf, showsPicture, visibleTo } from './access.mjs';
+import { sendFile } from './files.mjs';
 import { AREAS, changeUsers, findUser, hashPassword, isManager, normalize, readUsers } from './users.mjs';
 import {
   areaPage, homePage, loginPage, notFoundPage, projectPage, slugOf, userDeletePage, userPage, usersPage,
@@ -39,7 +40,7 @@ const visitor = ip => (ip.includes(':') && !ip.startsWith('::ffff:') ? ip.split(
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 /**
- * dataDir holds users.json, content.json and bilder/. Only bilder/ is served, and only after login.
+ * dataDir holds users.json, content.json, bilder/, dateien/ and apps/. Only the last three are served, and only after login.
  * secure: the site is reached over HTTPS, so cookies are HTTPS-only.
  * trustProxy: requests come from the local nginx, which sets X-Real-IP.
  */
@@ -190,6 +191,16 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
     res.end(headOnly ? undefined : data);
   }
 
+  async function serveDownload(req, res, path, root) {
+    const file = normalizePath(join(root, path));
+    const found = extname(file) === '.zip' && file.startsWith(root + sep) && await sendFile(req, res, file, {
+      ...HEADERS,
+      'Content-Type': 'application/zip',
+      'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(basename(file))}`,
+    });
+    if (!found) html(res, 404, notFoundPage());
+  }
+
   async function handle(req, res) {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const area = AREAS.find(a => path === `/${a}` || path === `/login/${a}` || path === `/logout/${a}`);
@@ -243,6 +254,11 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
         if (!isManager(user) && !showsPicture(entries, file)) return html(res, 404, notFoundPage());
         return serveFile(res, file, req.method === 'HEAD',
           { root: resolve(dataDir, 'bilder', inside), cache: 'private, no-cache' });
+      }
+      if (rest.startsWith('dateien/')) {
+        const file = rest.slice('dateien/'.length);
+        if (!isManager(user) && !offersFile(entries, `/${inside}/${rest}`)) return html(res, 404, notFoundPage());
+        return serveDownload(req, res, file, resolve(dataDir, 'dateien', inside));
       }
       const project = entries.find(e => e.items && slugOf(e.title) === rest);
       return project ? html(res, 200, projectPage(inside, project)) : html(res, 404, notFoundPage());

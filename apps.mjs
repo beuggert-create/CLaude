@@ -1,6 +1,6 @@
-import { createReadStream } from 'node:fs';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { extname, join, sep } from 'node:path';
+import { sendFile } from './files.mjs';
 
 const TYPES = {
   '.bin': 'application/octet-stream',
@@ -46,25 +46,10 @@ export async function serveApp(req, res, dataDir, { name, root, rest }, headers)
 
   const file = join(root, rest.endsWith('/') ? `${rest}index.html` : rest);
   const type = TYPES[extname(file)];
-  const info = type && file.startsWith(root + sep) ? await stat(file).catch(() => null) : null;
-  if (!info?.isFile()) return reply(404);
-
-  const etag = `"${info.size.toString(36)}-${Math.trunc(info.mtimeMs).toString(36)}"`;
-  const common = {
-    'Content-Type': type, 'Cache-Control': 'private, no-cache', 'Accept-Ranges': 'bytes', ETag: etag,
-    'Content-Security-Policy': await cspOf(dataDir, name),
-  };
-  if (req.headers['if-none-match'] === etag) return reply(304, common);
-  const range = [undefined, etag].includes(req.headers['if-range']) && rangeOf(req.headers.range, info.size);
-  if (range === null) return reply(416, { 'Content-Range': `bytes */${info.size}` });
-
-  const { start, end } = range || { start: 0, end: info.size - 1 };
-  res.writeHead(range ? 206 : 200, {
-    ...headers, ...common, 'Content-Length': end - start + 1,
-    ...(range && { 'Content-Range': `bytes ${start}-${end}/${info.size}` }),
+  const found = type && file.startsWith(root + sep) && await sendFile(req, res, file, {
+    ...headers, 'Content-Type': type, 'Content-Security-Policy': await cspOf(dataDir, name),
   });
-  if (req.method === 'HEAD' || !info.size) return res.end();
-  createReadStream(file, { start, end }).on('error', () => res.destroy()).pipe(res);
+  if (!found) reply(404);
 }
 
 async function cspOf(dataDir, name) {
@@ -74,16 +59,6 @@ async function cspOf(dataDir, name) {
     if (err.code === 'ENOENT') return CSP;
     throw err;
   }
-}
-
-/** One byte range: { start, end }, false to send everything, or null if it lies outside the file. */
-export function rangeOf(header, size) {
-  const [, from, to] = header?.match(/^bytes=(\d*)-(\d*)$/) ?? [];
-  if (!from && !to) return false;
-  const start = from ? Number(from) : Math.max(0, size - Number(to));
-  const end = from && to ? Math.min(Number(to), size - 1) : size - 1;
-  if (from && to && Number(to) < start) return false;
-  return start < size && !(from === '' && Number(to) === 0) ? { start, end } : null;
 }
 
 async function store(req, reply, dataDir, name) {

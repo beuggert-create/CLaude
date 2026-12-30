@@ -62,7 +62,8 @@ export function loginPage(area, { name = '', error = '' } = {}) {
   });
 }
 
-const isWebAddress = url => /^https?:\/\//i.test(url ?? '');
+const isDownload = url => /^\/(privat|projekte)\/dateien\/[^/]+$/.test(url ?? '');
+const isWebAddress = url => /^https?:\/\//i.test(url ?? '') || isDownload(url);
 
 // «Zürich & Söhne» wird zu «zuerich-soehne».
 export const slugOf = title => String(title ?? '').toLowerCase()
@@ -108,7 +109,7 @@ export function projectPage(area, project) {
     const picture = `${e.image ? `<img src="${esc(pictureUrl(area, e.image))}" alt="" width="1440" height="900">` : ''}
       <strong>${esc(e.title)}${DOT}</strong>${e.text ? `<small>${esc(e.text)}</small>` : ''}`;
     return `<li>${isWebAddress(e.url)
-      ? `<a href="${esc(e.url)}" target="_blank" rel="noreferrer">${picture}</a>`
+      ? `<a href="${esc(e.url)}"${isDownload(e.url) ? ' download' : ' target="_blank" rel="noreferrer"'}>${picture}</a>`
       : `<span>${picture}</span>`}</li>`;
   }).join('\n');
   return innerPage({
