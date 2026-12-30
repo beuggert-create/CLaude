@@ -21,3 +21,5 @@ export function visibleTo(user, entries) {
 }
 
 export const showsPicture = (entries, file) => entries.some(e => e.items?.some(i => i.image === file));
+
+export const offersFile = (entries, url) => entries.some(e => e.url === url || e.items?.some(i => i.url === url));

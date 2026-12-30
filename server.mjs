@@ -1,9 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { open, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
+import { basename, extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { choicesOf, showsPicture, visibleTo } from './access.mjs';
+import { choicesOf, offersFile, showsPicture, visibleTo } from './access.mjs';
 import { AREAS, changeUsers, findUser, hashPassword, isManager, normalize, readUsers } from './users.mjs';
 import {
   areaPage, homePage, loginPage, notFoundPage, projectPage, slugOf, userDeletePage, userPage, usersPage,
@@ -38,7 +39,7 @@ const visitor = ip => (ip.includes(':') && !ip.startsWith('::ffff:') ? ip.split(
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 /**
- * dataDir holds users.json, content.json and bilder/. Only bilder/ is served, and only after login.
+ * dataDir holds users.json, content.json, bilder/ and dateien/. Only the last two are served, and only after login.
  * secure: the site is reached over HTTPS, so cookies are HTTPS-only.
  * trustProxy: requests come from the local nginx, which sets X-Real-IP.
  */
@@ -189,6 +190,47 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
     res.end(headOnly ? undefined : data);
   }
 
+  // Large downloads, read piece by piece. A Range request resumes an interrupted one.
+  async function serveDownload(req, res, path, root) {
+    const file = normalizePath(join(root, path));
+    if (extname(file) !== '.zip' || !file.startsWith(root + sep)) return html(res, 404, notFoundPage());
+    let handle;
+    try {
+      handle = await open(file);
+    } catch {
+      return html(res, 404, notFoundPage());
+    }
+    try {
+      const stat = await handle.stat();
+      const etag = `"${stat.size}-${Math.round(stat.mtimeMs)}"`;
+      const match = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+      const partial = match && [undefined, etag].includes(req.headers['if-range']);
+      const start = partial ? Number(match[1]) : 0;
+      const end = partial && match[2] ? Math.min(Number(match[2]), stat.size - 1) : stat.size - 1;
+      if (partial && start > end) {
+        res.writeHead(416, { ...HEADERS, 'Content-Range': `bytes */${stat.size}` });
+        return res.end();
+      }
+      res.writeHead(partial ? 206 : 200, {
+        ...HEADERS,
+        'Content-Type': 'application/zip',
+        'Content-Length': end - start + 1,
+        'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(basename(file))}`,
+        'Accept-Ranges': 'bytes',
+        ETag: etag,
+        'Cache-Control': 'private, no-cache',
+        ...(partial && { 'Content-Range': `bytes ${start}-${end}/${stat.size}` }),
+      });
+      if (req.method === 'HEAD' || !stat.size) return res.end();
+      await pipeline(handle.createReadStream({ start, end, autoClose: false }), res);
+    } catch (err) {
+      // The visitor closed the page or stopped the download.
+      if (err.code !== 'ERR_STREAM_PREMATURE_CLOSE') throw err;
+    } finally {
+      await handle.close();
+    }
+  }
+
   async function handle(req, res) {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const area = AREAS.find(a => path === `/${a}` || path === `/login/${a}` || path === `/logout/${a}`);
@@ -229,6 +271,11 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
         if (!isManager(user) && !showsPicture(entries, file)) return html(res, 404, notFoundPage());
         return serveFile(res, file, req.method === 'HEAD',
           { root: resolve(dataDir, 'bilder', inside), cache: 'private, no-cache' });
+      }
+      if (rest.startsWith('dateien/')) {
+        const file = rest.slice('dateien/'.length);
+        if (!isManager(user) && !offersFile(entries, `/${inside}/${rest}`)) return html(res, 404, notFoundPage());
+        return serveDownload(req, res, file, resolve(dataDir, 'dateien', inside));
       }
       const project = entries.find(e => e.items && slugOf(e.title) === rest);
       return project ? html(res, 200, projectPage(inside, project)) : html(res, 404, notFoundPage());
