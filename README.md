@@ -31,7 +31,7 @@ Sitzungen dauern 12 Stunden und enden bei einem Neustart. Nach 8 Fehlversuchen i
 `data/apps/<name>/` erscheint unter `/privat/<name>/`, jede Datei nur nach der Anmeldung bei «Privat». Den Link dazu trägt man in `content.json` ein.
 
 - `data/apps/<name>.json`: eigene Content-Security-Policy, `{ "csp": "…" }`. Ohne diese Datei darf die App nur von der eigenen Seite laden.
-- `/privat/<name>/speicher`: ein JSON-Dokument für alle Geräte, mit `GET` lesen und mit `PUT` ersetzen (höchstens 900 KB). Es liegt in `data/speicher/`.
+- `/privat/<name>/speicher`: ein JSON-Dokument für alle Geräte, mit `GET` lesen und mit `PUT` ersetzen (höchstens 2 MB). Es liegt in `data/speicher/`.
 
 ## Auf dem VPS
 

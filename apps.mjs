@@ -5,6 +5,7 @@ import { sendFile } from './files.mjs';
 const TYPES = {
   '.bin': 'application/octet-stream',
   '.css': 'text/css; charset=utf-8',
+  '.gz': 'application/gzip',
   '.html': 'text/html; charset=utf-8',
   '.ico': 'image/x-icon',
   '.jpg': 'image/jpeg',
@@ -20,7 +21,7 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 const CSP = "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
-const STORE_LIMIT = 900 * 1024;
+const STORE_LIMIT = 2 * 1024 * 1024;
 
 /**
  * Web apps behind the «Privat» login: dataDir/apps/<name>/ is served at /privat/<name>/.

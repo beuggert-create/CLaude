@@ -213,6 +213,7 @@ test('an app under «Privat» is served only after login, in parts and with its 
   await mkdir(join(apps, 'liste', 'daten'), { recursive: true });
   await writeFile(join(apps, 'liste', 'index.html'), '<script src="app.js"></script>');
   await writeFile(join(apps, 'liste', 'daten', 'a.bin'), '0123456789');
+  await writeFile(join(apps, 'liste', 'daten', 'b.txt.gz'), 'gepackt');
   await writeFile(join(apps, 'liste', '.env'), 'geheim');
   await writeFile(join(apps, 'liste.json'), JSON.stringify({ csp: "default-src 'self'; connect-src 'self' https://example.com" }));
   const { base, get, login } = await start();
@@ -258,5 +259,6 @@ test('an app shares its data between devices', async () => {
   assert.equal((await put(phone, 'kein json')).status, 400);
   assert.equal((await put(phone, '{"milch":1}')).status, 204);
   assert.deepEqual(await (await get(url, computer)).json(), { milch: 1 });
-  assert.equal((await put(phone, JSON.stringify('x'.repeat(1e6)))).status, 413);
+  assert.equal((await put(phone, JSON.stringify('x'.repeat(1.9e6)))).status, 204);
+  assert.equal((await put(phone, JSON.stringify('x'.repeat(2.1e6)))).status, 413);
 });
