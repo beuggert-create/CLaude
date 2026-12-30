@@ -22,7 +22,7 @@ async function start(options = {}) {
     const res = await post(`/login/${area}`, { name, password });
     return { res, cookie: res.headers.get('set-cookie')?.split(';')[0] };
   };
-  return { get, post, login };
+  return { base, get, post, login };
 }
 
 before(async () => {
@@ -180,4 +180,57 @@ test('user management needs a manager of «Projekte» and refuses other sites', 
   assert.equal(res.status, 403);
   for (const action of ['bearbeiten', 'loeschen']) assert.equal((await post(`/benutzer/${action}/beat`, {}, { cookie })).status, 404);
   assert.equal((await login('projekte', 'beat')).res.status, 303);
+});
+
+test('an app under «Privat» is served only after login, in parts and with its own policy', async () => {
+  const apps = join(dataDir, 'apps');
+  await mkdir(join(apps, 'liste', 'daten'), { recursive: true });
+  await writeFile(join(apps, 'liste', 'index.html'), '<script src="app.js"></script>');
+  await writeFile(join(apps, 'liste', 'daten', 'a.bin'), '0123456789');
+  await writeFile(join(apps, 'liste', '.env'), 'geheim');
+  await writeFile(join(apps, 'liste.json'), JSON.stringify({ csp: "default-src 'self'; connect-src 'self' https://example.com" }));
+  const { base, get, login } = await start();
+  const url = '/privat/liste/';
+  assert.equal((await get(url)).headers.get('location'), '/login/privat');
+  const guest = (await login('projekte', 'beat')).cookie;
+  for (const cookie of [undefined, guest]) {
+    for (const path of ['daten/a.bin', 'speicher', 'index.html']) assert.equal((await get(url + path, cookie)).status, 401, path);
+  }
+
+  const { cookie } = await login('privat', 'beat');
+  assert.equal((await get('/privat/liste', cookie)).headers.get('location'), url);
+  const page = await get(url, cookie);
+  assert.match(page.headers.get('content-security-policy'), /connect-src 'self' https:\/\/example\.com/);
+  assert.match(await page.text(), /app\.js/);
+  for (const path of ['.env', '..%2fliste.json', '..%2f..%2fusers.json', 'fehlt.js', 'daten']) {
+    assert.equal((await get(url + path, cookie)).status, 404, path);
+  }
+
+  const part = range => fetch(`${base}${url}daten/a.bin`, { headers: { cookie, range } });
+  for (const [range, status, text] of [
+    ['bytes=2-4', 206, '234'], ['bytes=7-', 206, '789'], ['bytes=-3', 206, '789'], ['bytes=8-99', 206, '89'],
+    ['bytes=10-', 416, ''], ['bytes=1-2,4-5', 200, '0123456789'],
+  ]) {
+    const res = await part(range);
+    assert.equal(res.status, status, range);
+    assert.equal(await res.text(), text, range);
+  }
+  assert.equal((await part('bytes=2-4')).headers.get('content-range'), 'bytes 2-4/10');
+  const etag = (await get(`${url}daten/a.bin`, cookie)).headers.get('etag');
+  assert.equal((await fetch(`${base}${url}daten/a.bin`, { headers: { cookie, 'if-none-match': etag } })).status, 304);
+});
+
+test('an app shares its data between devices', async () => {
+  await mkdir(join(dataDir, 'apps', 'liste'), { recursive: true });
+  const { base, get, login } = await start();
+  const url = '/privat/liste/speicher';
+  const put = (cookie, body, origin = base) => fetch(base + url, { method: 'PUT', headers: { cookie, origin }, body });
+  const [phone, computer] = [(await login('privat', 'beat')).cookie, (await login('privat', 'beat')).cookie];
+  assert.equal((await get(url, phone)).status, 404);
+  assert.equal((await put(phone, '{"milch":1}', 'https://example.com')).status, 403);
+  assert.equal((await put('', '{"milch":1}')).status, 401);
+  assert.equal((await put(phone, 'kein json')).status, 400);
+  assert.equal((await put(phone, '{"milch":1}')).status, 204);
+  assert.deepEqual(await (await get(url, computer)).json(), { milch: 1 });
+  assert.equal((await put(phone, JSON.stringify('x'.repeat(1e6)))).status, 413);
 });

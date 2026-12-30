@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize as normalizePath, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findApp, serveApp } from './apps.mjs';
 import { choicesOf, showsPicture, visibleTo } from './access.mjs';
 import { AREAS, changeUsers, findUser, hashPassword, isManager, normalize, readUsers } from './users.mjs';
 import {
@@ -195,6 +196,19 @@ export function createApp({ dataDir, secure = false, trustProxy = false }) {
 
     if ((path === '/benutzer' || path.startsWith('/benutzer/')) && ['GET', 'HEAD', 'POST'].includes(req.method)) {
       return manageUsers(req, res, path);
+    }
+    const app = await findApp(dataDir, path);
+    if (app) {
+      if (!await userOf(req, 'privat')) {
+        if (!app.rest || app.rest.endsWith('/')) return redirect(res, '/login/privat');
+        res.writeHead(401, { ...HEADERS, 'Cache-Control': 'no-store' });
+        return res.end();
+      }
+      if (!['GET', 'HEAD'].includes(req.method) && !sameOrigin(req)) {
+        res.writeHead(403, HEADERS);
+        return res.end();
+      }
+      return serveApp(req, res, dataDir, app, HEADERS);
     }
     if (req.method === 'POST') {
       if (!area || path === `/${area}`) return html(res, 404, notFoundPage());

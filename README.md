@@ -25,6 +25,13 @@ Die Freigabe gilt für die Einträge und ihre Bilder auf dieser Website, nicht f
 
 Sitzungen dauern 12 Stunden und enden bei einem Neustart. Nach 8 Fehlversuchen ist die Anmeldung für 15 Minuten gesperrt.
 
+## Web-Apps unter «Privat»
+
+`data/apps/<name>/` erscheint unter `/privat/<name>/`, jede Datei nur nach der Anmeldung bei «Privat». Den Link dazu trägt man in `content.json` ein.
+
+- `data/apps/<name>.json`: eigene Content-Security-Policy, `{ "csp": "…" }`. Ohne diese Datei darf die App nur von der eigenen Seite laden.
+- `/privat/<name>/speicher`: ein JSON-Dokument für alle Geräte, mit `GET` lesen und mit `PUT` ersetzen (höchstens 900 KB). Es liegt in `data/speicher/`.
+
 ## Auf dem VPS
 
 ```sh
