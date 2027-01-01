@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-31 05:44",
- "tage": ["2026-12-31", "2027-01-01", "2027-01-02"],
+ "stand": "2027-01-01 05:44",
+ "tage": ["2027-01-01", "2027-01-02", "2027-01-03"],
  "laender": ["Schweiz", "Deutschland", "England", "Spanien", "Italien", "Frankreich", "Portugal", "Belgien", "Schottland"],
  "pause": "Schweiz und Deutschland haben Winterpause.",
  "hinweise": [
@@ -8,7 +8,6 @@
   "Die Challenge League geht am 22. Januar weiter, die 3. Liga am 15. Januar."
  ],
  "spiele": [
-  ["2026-12-31", "12:00", "Portugal", "Taça de Portugal", "Felgueiras", "Estrela da Amadora", 0, ""],
   ["2027-01-01", "21:00", "England", "Premier League", "Leeds United", "Everton", 1, "Sky, Canal+"],
   ["2027-01-01", "13:30", "England", "Championship", "Millwall", "Wolverhampton", 0, "Sky"],
   ["2027-01-01", "16:00", "England", "Championship", "Wrexham", "Bolton", 0, "Sky"],
@@ -47,7 +46,29 @@
   ["2027-01-02", "13:30", "Schottland", "Premiership", "Dundee", "Dundee United", 0, "Sky, DAZN, Sportdigital, OneFootball"],
   ["2027-01-02", "16:00", "Schottland", "Premiership", "Hearts", "Kilmarnock", 0, ""],
   ["2027-01-02", "16:00", "Schottland", "Premiership", "Falkirk", "Hibernian", 0, ""],
-  ["2027-01-02", "16:00", "Schottland", "Premiership", "Motherwell", "St. Johnstone", 0, ""]
+  ["2027-01-02", "16:00", "Schottland", "Premiership", "Motherwell", "St. Johnstone", 0, ""],
+  ["2027-01-03", "15:00", "England", "Premier League", "Chelsea", "Newcastle United", 0, "Sky, Canal+"],
+  ["2027-01-03", "17:30", "England", "Premier League", "Manchester City", "Tottenham", 1, "Sky, Canal+"],
+  ["2027-01-03", "14:00", "Spanien", "La Liga", "Villarreal", "Sevilla", 0, "Sky, DAZN"],
+  ["2027-01-03", "16:15", "Spanien", "La Liga", "Real Madrid", "Getafe", 0, "Sky, DAZN"],
+  ["2027-01-03", "18:30", "Spanien", "La Liga", "Racing Santander", "Athletic Bilbao", 0, "Sky, DAZN"],
+  ["2027-01-03", "18:30", "Spanien", "La Liga", "Málaga", "Elche", 0, "DAZN"],
+  ["2027-01-03", "21:00", "Spanien", "La Liga", "Celta Vigo", "Deportivo La Coruña", 0, "Sky, DAZN"],
+  ["2027-01-03", "12:30", "Italien", "Serie A", "Inter", "Sassuolo", 0, "Sky, DAZN"],
+  ["2027-01-03", "15:00", "Italien", "Serie A", "Como", "Lecce", 0, "Sky, DAZN"],
+  ["2027-01-03", "15:00", "Italien", "Serie A", "Udinese", "Atalanta", 0, "Sky, DAZN"],
+  ["2027-01-03", "18:00", "Italien", "Serie A", "Parma", "Napoli", 0, "Sky, DAZN"],
+  ["2027-01-03", "20:45", "Italien", "Serie A", "Bologna", "Juventus", 1, "Sky, DAZN"],
+  ["2027-01-03", "15:00", "Frankreich", "Ligue 1", "Le Mans", "Lyon", 0, "Sky, DAZN"],
+  ["2027-01-03", "17:15", "Frankreich", "Ligue 1", "Lille", "Strasbourg", 0, "Sky, DAZN"],
+  ["2027-01-03", "17:15", "Frankreich", "Ligue 1", "Paris FC", "Le Havre", 0, "Sky, DAZN"],
+  ["2027-01-03", "20:45", "Frankreich", "Ligue 1", "Lens", "Paris Saint-Germain", 1, "Sky, DAZN"],
+  ["2027-01-03", "16:30", "Portugal", "Liga Portugal", "Moreirense", "Académico Viseu", 0, ""],
+  ["2027-01-03", "21:30", "Portugal", "Liga Portugal", "Vitória Guimarães", "Rio Ave", 0, ""],
+  ["2027-01-03", "16:30", "Portugal", "Taça de Portugal", "Farense", "Académica Coimbra", 0, ""],
+  ["2027-01-03", "19:00", "Portugal", "Taça de Portugal", "Gil Vicente", "Sporting Braga", 0, ""],
+  ["2027-01-03", "13:00", "Schottland", "Premiership", "Rangers", "Celtic", 1, "Sky, DAZN, Sportdigital, OneFootball"],
+  ["2027-01-03", "15:30", "Schottland", "Premiership", "St. Mirren", "Aberdeen", 0, "Sky, Sportdigital, OneFootball"]
  ],
  "naechste": [
   ["2027-01-16", "18:00", "Schweiz", "Super League", "Servette", "FC Thun", 0, "blue Sport"],
