@@ -1,26 +1,13 @@
 {
- "stand": "2027-01-01 05:44",
- "tage": ["2027-01-01", "2027-01-02", "2027-01-03"],
- "laender": ["Schweiz", "Deutschland", "England", "Spanien", "Italien", "Frankreich", "Portugal", "Belgien", "Schottland"],
+ "stand": "2027-01-02 05:44",
+ "tage": ["2027-01-02", "2027-01-03", "2027-01-04"],
+ "laender": ["Schweiz", "Deutschland", "England", "Spanien", "Italien", "Frankreich", "Portugal", "Belgien", "Schottland", "Türkei"],
  "pause": "Schweiz und Deutschland haben Winterpause.",
  "hinweise": [
-  "Sender für den Empfang in der Schweiz. Ohne Eintrag war kein Schweizer Sender zu finden. OneFootball verkauft Einzelspiele. Von der Championship zeigt Sky Schweiz am Freitag drei Spiele. Die Sonntagsspiele der Bundesliga laufen auf Sky mit italienischem Kommentar.",
+  "Sender für den Empfang in der Schweiz. Ohne Eintrag war kein Schweizer Sender zu finden. OneFootball verkauft Einzelspiele. Die Sonntagsspiele der Bundesliga laufen auf Sky mit italienischem Kommentar.",
   "Die Challenge League geht am 22. Januar weiter, die 3. Liga am 15. Januar."
  ],
  "spiele": [
-  ["2027-01-01", "21:00", "England", "Premier League", "Leeds United", "Everton", 1, "Sky, Canal+"],
-  ["2027-01-01", "13:30", "England", "Championship", "Millwall", "Wolverhampton", 0, "Sky"],
-  ["2027-01-01", "16:00", "England", "Championship", "Wrexham", "Bolton", 0, "Sky"],
-  ["2027-01-01", "16:00", "England", "Championship", "Birmingham City", "Portsmouth", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Bristol City", "West Ham", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Derby County", "Blackburn", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Middlesbrough", "Preston", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Norwich City", "Lincoln City", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Southampton", "Cardiff City", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Swansea City", "Charlton", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "Watford", "Queens Park Rangers", 0, ""],
-  ["2027-01-01", "16:00", "England", "Championship", "West Bromwich", "Stoke City", 0, ""],
-  ["2027-01-01", "18:30", "England", "Championship", "Burnley", "Sheffield United", 0, "Sky"],
   ["2027-01-02", "13:30", "England", "Premier League", "Brighton", "Manchester United", 0, "Sky, Canal+"],
   ["2027-01-02", "16:00", "England", "Premier League", "Arsenal", "Ipswich Town", 0, "Sky, Canal+"],
   ["2027-01-02", "16:00", "England", "Premier League", "Liverpool", "Coventry City", 0, "Sky"],
@@ -68,7 +55,10 @@
   ["2027-01-03", "16:30", "Portugal", "Taça de Portugal", "Farense", "Académica Coimbra", 0, ""],
   ["2027-01-03", "19:00", "Portugal", "Taça de Portugal", "Gil Vicente", "Sporting Braga", 0, ""],
   ["2027-01-03", "13:00", "Schottland", "Premiership", "Rangers", "Celtic", 1, "Sky, DAZN, Sportdigital, OneFootball"],
-  ["2027-01-03", "15:30", "Schottland", "Premiership", "St. Mirren", "Aberdeen", 0, "Sky, Sportdigital, OneFootball"]
+  ["2027-01-03", "15:30", "Schottland", "Premiership", "St. Mirren", "Aberdeen", 0, "Sky, Sportdigital, OneFootball"],
+  ["2027-01-04", "21:00", "Spanien", "La Liga", "Real Betis", "Alavés", 1, "Sky, DAZN"],
+  ["2027-01-04", "21:15", "Portugal", "Liga Portugal", "Estoril", "Marítimo", 0, ""],
+  ["2027-01-04", "18:30", "Türkei", "Süper Kupa", "Galatasaray", "Konyaspor", 1, "Sky, DAZN, OneFootball"]
  ],
  "naechste": [
   ["2027-01-16", "18:00", "Schweiz", "Super League", "Servette", "FC Thun", 0, "blue Sport"],
