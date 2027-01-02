@@ -1,5 +1,5 @@
 {
-"stand": "2027-01-01 18:45",
+"stand": "2027-01-02 06:45",
 "tv": {"2026-12-27": [["13:30", "Sport1, DAZN"], ["20:00", "Sport1, DAZN"]], "2026-12-28": [["13:30", "Sport1, DAZN"], ["20:00", "Sport1, DAZN"]], "2026-12-29": [["13:30", "Sport1, DAZN"], ["20:00", "Sport1, DAZN"]], "2026-12-30": [["13:30", "Sport1, DAZN"], ["20:00", "Sport1, DAZN"]], "2027-01-01": [["13:30", "Sport1, DAZN"], ["20:00", "Sport1, DAZN"]], "2027-01-02": [["20:30", "Sport1, DAZN"]], "2027-01-03": [["21:00", "Sport1, DAZN"]]},
 "spieler": {"Luke Littler": {"land": "ENG", "nr": 1}, "Scott Williams": {"land": "ENG", "nr": 0}, "Cor Dekker": {"land": "NOR", "nr": 0}, "Kevin Doets": {"land": "NED", "nr": 17}, "Beau Greaves": {"land": "ENG", "nr": 0}, "Jack Drayton": {"land": "ENG", "nr": 0}, "Callan Rydz": {"land": "ENG", "nr": 0}, "Rob Cross": {"land": "ENG", "nr": 24}, "Luke Humphries": {"land": "ENG", "nr": 4}, "Ritchie Edhouse": {"land": "ENG", "nr": 0}, "Adam Gawlas": {"land": "CZE", "nr": 0}, "Jermaine Wattimena": {"land": "NED", "nr": 20}, "Archie Self": {"land": "ENG", "nr": 0}, "Andrew Gilding": {"land": "ENG", "nr": 28}, "Martin Schindler": {"land": "GER", "nr": 12}, "Krzysztof Ratajski": {"land": "POL", "nr": 21}, "Gian van Veen": {"land": "NED", "nr": 2}, "Daryl Gurney": {"land": "NIR", "nr": 31}, "Justin Hood": {"land": "ENG", "nr": 0}, "Gary Anderson": {"land": "SCO", "nr": 18}, "Ross Smith": {"land": "ENG", "nr": 7}, "Niels Zonneveld": {"land": "NED", "nr": 26}, "Stephen Bunting": {"land": "ENG", "nr": 10}, "Raymond van Barneveld": {"land": "NED", "nr": 0}, "Alan Soutar": {"land": "SCO", "nr": 0}, "Niko Springer": {"land": "GER", "nr": 30}, "Cam Crabtree": {"land": "ENG", "nr": 0}, "Man Lok Leung": {"land": "HKG", "nr": 0}, "Michael van Gerwen": {"land": "NED", "nr": 6}, "Ryan Joyce": {"land": "ENG", "nr": 27}, "Max Hopp": {"land": "GER", "nr": 0}, "Dave Chisnall": {"land": "ENG", "nr": 0}},
 "spiele": [
@@ -123,8 +123,8 @@
 {"id": "R4-6", "runde": 4, "tag": "2026-12-30", "zeit": "20:15", "a": "#R3-11", "b": "#R3-12", "erg": "4:2"},
 {"id": "R4-7", "runde": 4, "tag": "2026-12-30", "zeit": "13:45", "a": "#R3-13", "b": "#R3-14", "erg": "4:3"},
 {"id": "R4-8", "runde": 4, "tag": "2026-12-30", "zeit": "23:15", "a": "#R3-15", "b": "#R3-16", "erg": "4:3"},
-{"id": "R5-1", "runde": 5, "tag": "2027-01-01", "zeit": "22:15", "a": "#R4-1", "b": "#R4-2", "erg": ""},
-{"id": "R5-2", "runde": 5, "tag": "2027-01-01", "zeit": "20:15", "a": "#R4-3", "b": "#R4-4", "erg": ""},
+{"id": "R5-1", "runde": 5, "tag": "2027-01-01", "zeit": "22:15", "a": "#R4-1", "b": "#R4-2", "erg": "5:3"},
+{"id": "R5-2", "runde": 5, "tag": "2027-01-01", "zeit": "20:15", "a": "#R4-3", "b": "#R4-4", "erg": "5:1"},
 {"id": "R5-3", "runde": 5, "tag": "2027-01-01", "zeit": "15:45", "a": "#R4-5", "b": "#R4-6", "erg": "2:5"},
 {"id": "R5-4", "runde": 5, "tag": "2027-01-01", "zeit": "13:45", "a": "#R4-7", "b": "#R4-8", "erg": "1:5"},
 {"id": "R6-1", "runde": 6, "tag": "2027-01-02", "zeit": "22:45", "a": "#R5-1", "b": "#R5-2", "erg": ""},
